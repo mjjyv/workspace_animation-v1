@@ -1,0 +1,29 @@
+{
+  "kind": "bar",
+  "title": "Độ trễ xử lý thị giác (ms)",
+  "unit": "ms",
+  "series": [
+    {
+      "id": "peak_bar",
+      "label": "Văn bản",
+      "value": 420,
+      "highlight": true
+    },
+    {
+      "id": "bar_table",
+      "label": "Bảng số",
+      "value": 310
+    },
+    {
+      "id": "bar_diagram",
+      "label": "Sơ đồ",
+      "value": 180
+    },
+    {
+      "id": "data_point_min",
+      "label": "Động học 60fps",
+      "value": 75,
+      "highlight": true
+    }
+  ]
+}

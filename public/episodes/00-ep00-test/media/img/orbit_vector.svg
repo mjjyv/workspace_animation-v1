@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920" font-family="Lato, sans-serif" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="22" y="24" width="1352" height="872" rx="44" fill="#D9E7E5"/>
+  <rect x="8" y="8" width="1352" height="872" rx="44" fill="#FFFDF8" stroke="#213242" stroke-width="6"/>
+  <path d="M64 162 H1308" stroke="#CAD8D7" stroke-width="3.5"/>
+  <text x="68" y="114" font-size="64" font-weight="900" fill="#213242">Quỹ đạo Elip &amp; Cận điểm</text>
+  <rect x="974" y="46" width="334" height="82" rx="41" fill="#178379"/>
+  <text x="1141" y="98" text-anchor="middle" font-size="31" font-weight="900" fill="white">ĐỊNH LUẬT KEPLER</text>
+
+  <!-- Reference Axes -->
+  <line x1="210" y1="520" x2="1210" y2="520" stroke="#CAD8D7" stroke-width="3.5" stroke-dasharray="12 12"/>
+  <line x1="710" y1="210" x2="710" y2="830" stroke="#CAD8D7" stroke-width="3" stroke-dasharray="10 12"/>
+
+  <!-- Orbital Ellipse -->
+  <ellipse cx="710" cy="520" rx="500" ry="310" fill="none" stroke="#213242" stroke-width="6.5"/>
+  <!-- Direction Arrows -->
+  <path d="M694 196 L726 210 L694 224" fill="none" stroke="#178379" stroke-width="6.5"/>
+  <path d="M726 816 L694 830 L726 844" fill="none" stroke="#178379" stroke-width="6.5"/>
+
+  <!-- Earth at Left Focus -->
+  <g transform="translate(317.7 520)">
+    <circle r="46" fill="#178379" stroke="#213242" stroke-width="5.5"/>
+    <path d="M-24 -18 Q-6 -28 11 -10 Q22 3 3 19 Q-19 24 -27 6 Z" fill="#FFFDF8" opacity="0.94"/>
+    <path d="M16 -28 Q32 -16 29 6 Q18 16 13 0 Z" fill="#FFFDF8" opacity="0.94"/>
+    <text x="0" y="82" text-anchor="middle" font-size="30" font-weight="900" fill="#213242">Trái Đất</text>
+  </g>
+
+  <!-- Perigee Highlight Marker (exact center 210, 520) -->
+  <g transform="translate(210 520)">
+    <line x1="0" y1="-36" x2="0" y2="-142" stroke="#E36548" stroke-width="7"/>
+    <path d="M-15 -126 L0 -152 L15 -126" fill="none" stroke="#E36548" stroke-width="7"/>
+    <circle r="40" fill="#E36548" fill-opacity="0.20" stroke="#E36548" stroke-width="5"/>
+    <circle r="16" fill="#E36548" stroke="#FFFDF8" stroke-width="4.5"/>
+    <rect x="-112" y="-248" width="248" height="84" rx="22" fill="#E36548"/>
+    <text x="12" y="-208" text-anchor="middle" font-size="29" font-weight="900" fill="white">Cận điểm</text>
+    <text x="12" y="-176" text-anchor="middle" font-size="23" font-weight="700" fill="white">v_max = 7,8+ km/s</text>
+  </g>
+
+  <!-- Apogee Marker & v_min Vector -->
+  <g transform="translate(1210 520)">
+    <line x1="0" y1="22" x2="0" y2="88" stroke="#526475" stroke-width="5"/>
+    <path d="M-10 74 L0 94 L10 74" fill="none" stroke="#526475" stroke-width="5"/>
+    <circle r="13" fill="#526475" stroke="#FFFDF8" stroke-width="4"/>
+    <text x="-28" y="-24" text-anchor="end" font-size="29" font-weight="900" fill="#526475">Viễn điểm</text>
+    <text x="-28" y="10" text-anchor="end" font-size="23" font-weight="700" fill="#526475">v_min</text>
+  </g>
+</svg>

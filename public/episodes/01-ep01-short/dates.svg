@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" width="1080" height="680" fill="#213242" stroke-linecap="round" stroke-linejoin="round" font-family="Lato, sans-serif"><text x="540" y="86" text-anchor="middle" font-size="65" font-weight="900">Trùng ngày sinh?</text>
+<g transform="translate(276 360) rotate(-3)">
+ <rect x="-188" y="-146" width="400" height="387" rx="32" fill="#d7e2e0"/>
+ <rect x="-201" y="-161" width="400" height="387" rx="32" fill="#fffdf8" stroke="#213242" stroke-width="6"/>
+ <path d="M-201 -66V-128Q-201 -161 -168 -161H166Q199 -161 199 -128V-66Z" fill="#178379" stroke="#213242" stroke-width="6"/>
+ <path d="M-122 -188v49M122 -188v49" stroke="#213242" stroke-width="17"/>
+ <text x="0" y="-95" font-size="41" font-weight="900" text-anchor="middle" fill="white">THÁNG 6</text>
+ <text y="116" font-size="182" font-weight="900" text-anchor="middle">17</text>
+ <text y="189" font-size="33" fill="#178379" font-weight="700" text-anchor="middle">Bạn A</text></g><g transform="translate(800 360) rotate(4)">
+ <rect x="-188" y="-146" width="400" height="387" rx="32" fill="#d7e2e0"/>
+ <rect x="-201" y="-161" width="400" height="387" rx="32" fill="#fffdf8" stroke="#213242" stroke-width="6"/>
+ <path d="M-201 -66V-128Q-201 -161 -168 -161H166Q199 -161 199 -128V-66Z" fill="#e36548" stroke="#213242" stroke-width="6"/>
+ <path d="M-122 -188v49M122 -188v49" stroke="#213242" stroke-width="17"/>
+ <text x="0" y="-95" font-size="41" font-weight="900" text-anchor="middle" fill="white">THÁNG 6</text>
+ <text y="116" font-size="182" font-weight="900" text-anchor="middle">17</text>
+ <text y="189" font-size="33" fill="#e36548" font-weight="700" text-anchor="middle">Bạn B</text></g>
+<path d="M509 371h63m-63 29h63" stroke="#213242" stroke-width="13"/></svg>

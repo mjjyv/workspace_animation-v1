@@ -1,0 +1,35 @@
+{
+  "img_polaroid_lab": {},
+  "vid_rocket_launch": {
+    "play_btn": [
+      0.025,
+      0.8407,
+      0.0667,
+      0.1185
+    ],
+    "thruster_zone": [
+      0.3698,
+      0.5324,
+      0.2604,
+      0.2917
+    ]
+  },
+  "gif_mindblown": {},
+  "img_orbit_diagram": {
+    "perigee_point": [
+      0.1143,
+      0.5109,
+      0.0714,
+      0.1087
+    ]
+  },
+  "sim_blackhole_light": {
+    "event_horizon": [
+      0.3688,
+      0.29,
+      0.2625,
+      0.42
+    ]
+  },
+  "card_next_ep": {}
+}

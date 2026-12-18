@@ -1,0 +1,44 @@
+{
+  "name": "media-content-v2",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "produce": "node pipelines/remotion/produce.mjs",
+    "episode:new": "node scripts/episode-new.mjs",
+    "doctor": "node pipelines/remotion/produce.mjs doctor",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-test-isolation=none tests/*.test.mjs",
+    "dev": "node pipelines/remotion/produce.mjs studio",
+    "probe": "node core/qa/media-probe.mjs",
+    "sfx": "python3 scripts/sound.py",
+    "toolbox": "python3 scripts/tools.py",
+    "gallery": "node scripts/gallery.mjs",
+    "art": "node scripts/art.mjs",
+    "review": "bash scripts/review.sh",
+    "test:baton": "bash core/qa/test-baton.sh",
+    "motion:build": "python3 pipelines/motion/render.py && python3 pipelines/motion/posters.py && node pipelines/motion/build-ui.mjs && python3 pipelines/motion/verify.py",
+    "motion:verify": "python3 pipelines/motion/verify.py",
+    "director:learn": "python3 pipelines/director/analyze.py local-study/update-01/*.mp4 out/episodes/02-ep01-long/reference.json && node pipelines/director/learn.mjs",
+    "director:build": "python3 pipelines/director/build.py && python3 pipelines/director/deliver.py",
+    "director:review": "python3 pipelines/director/deliver.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.549",
+    "mediabunny": "1.66.7",
+    "js-yaml": "4.3.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/react": "18.3.32",
+    "@types/node": "26.6.12",
+    "svgo": "4.1.0"
+  }
+}

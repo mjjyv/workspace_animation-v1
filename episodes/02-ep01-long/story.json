@@ -1,0 +1,28 @@
+{
+  "title": "Nghịch lý ngày sinh",
+  "duration": 89,
+  "fps": 60,
+  "chapters": [
+    {"at":0, "title":"Thử đoán"},
+    {"at":25.75, "title":"Đếm cặp"},
+    {"at":60.6, "title":"Tính ngược"},
+    {"at":78, "title":"Kết nối"}
+  ],
+  "shots": [
+    {"at":0, "title":"Căn phòng có 23 người", "role":"Gợi tò mò", "focus":"Hai tờ lịch úp nhường chỗ cho 23 gương mặt.", "layout":"room", "poster":3.7},
+    {"at":4.55, "title":"Ai trùng ngày sinh?", "role":"Đặt câu hỏi", "focus":"Từ đám đông, hai người bước ra cùng ngày 17 tháng 6.", "layout":"room", "poster":7.8},
+    {"at":9.45, "title":"Phép chia quen mắt", "role":"Mời đoán", "focus":"Hai số 23 và 365 vào lần lượt rồi mới hiện 6%.", "layout":"guess", "poster":14.7},
+    {"at":15.5, "title":"Nghe rất hợp lý…", "role":"Lật giả định", "focus":"Fallow gật, khựng lại rồi gạch phép đoán ở chữ sai.", "layout":"guess", "poster":19.25},
+    {"at":19.75, "title":"Hơn cả tung đồng xu", "role":"Bật đáp án", "focus":"Đặt 50,7% cạnh mốc 50% của một mặt đồng xu cân đối.", "layout":"answer", "poster":24.95},
+    {"at":25.75, "title":"Đếm thử một lần nữa", "role":"Mở lời giải", "focus":"Một chấm thành hai, hai chấm thành một cặp.", "layout":"question", "poster":28.55},
+    {"at":29, "title":"Nếu chỉ so với bạn", "role":"Đổi điểm nhìn", "focus":"Giữ một người ở tâm, lần lượt nối với 22 người còn lại.", "layout":"network", "poster":37.95},
+    {"at":38.95, "title":"Bất kỳ cặp nào", "role":"Sửa cách đếm", "focus":"Tâm trở về vành tròn. Lần theo cả những cặp không có bạn.", "layout":"network", "poster":46.6},
+    {"at":49.3, "title":"Đủ 253 cặp", "role":"Chứng minh", "focus":"Mỗi đường nối hai người riêng biệt. Đếm mỗi cặp đúng một lần.", "layout":"network", "poster":55.3},
+    {"at":56.25, "title":"Thêm một cơ hội", "role":"Đưa về ví dụ", "focus":"Trở lại hai ngày sinh, lần này mở thêm các cặp khác.", "layout":"pairs", "poster":59.95},
+    {"at":60.6, "title":"Nếu chưa ai trùng?", "role":"Đổi biến cố", "focus":"Bớt dần số ngày còn trống khi từng người vào phòng.", "layout":"product", "poster":66.95},
+    {"at":69.55, "title":"Nhân dồn", "role":"Tính xác suất", "focus":"Các thừa số đến 343/365 cho xác suất mọi ngày sinh đều khác nhau.", "layout":"product", "poster":72.7},
+    {"at":73.1, "title":"Phần còn lại", "role":"Lật kết quả", "focus":"Giữ nguyên đường chia, chuyển điểm nhìn từ 49,3% sang 50,7%.", "layout":"product", "poster":76.95},
+    {"at":78, "title":"Thêm người vào phòng", "role":"Thử giới hạn", "focus":"Theo đường cong từ 23 đến 70 người.", "layout":"curve", "poster":82.1},
+    {"at":82.65, "title":"Mọi kết nối", "role":"Khép câu chuyện", "focus":"Từ một đường thẳng tới toàn bộ mạng, nhắc lại câu trả lời.", "layout":"finale", "poster":88.4}
+  ]
+}

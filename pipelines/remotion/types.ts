@@ -1,0 +1,44 @@
+import type {Box,ChartData,Point} from './layout.ts';
+export type ObjSize='hero'|'large'|'compact';
+export type Event={
+ line:number;
+ kind:'OBJ'|'ACT'|'CAM'|'SFX';
+ start:number;
+ end:number;
+ name:string;
+ scene?:string;
+ target?:string;
+ box?:Box;
+ parent?:Box;
+ from?:Point;
+ root?:Point;
+ motion?:string;
+ zoom?:number;
+ text?:string;
+ behind?:boolean;
+ state?:string;
+ trigger?:string;
+ post?:string;
+ sound?:string;
+ sideEffect?:string;
+ radius?:number;
+ loop?:boolean;
+ size?:ObjSize;
+ scale?:number;
+};
+export type TimelineObject={
+ type:string;
+ source:string;
+ rows?:(string|number)[][];
+ chart?:ChartData;
+ regions?:Record<string,number[]>;
+ playSource?:string;
+};
+export type Timeline={
+ meta:{staging?:string;episode_id:string;title:string;voiceover_file:string;bgm_track?:string};
+ width:number;height:number;totalFrames:number;fps:number;
+ objects:Record<string,TimelineObject>;
+ events:Event[];
+ lines:{sentence:string;start:number;end:number;scene?:string}[];
+ presets:Record<string,{type:string;bezier:[number,number,number,number];config:{mass:number;stiffness:number;damping:number;overshootClamping:boolean};target_opacity:number;target_scale:number;default_duration_ms:number;exit_offset_px:number;micro_tilt_deg:number}>;
+};

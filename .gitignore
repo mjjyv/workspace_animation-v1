@@ -1,0 +1,7 @@
+node_modules/
+out/
+*.pyc
+__pycache__/
+*.tsbuildinfo
+.cache/
+local-study/

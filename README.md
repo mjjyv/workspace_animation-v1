@@ -1,10 +1,10 @@
 # Media Content v2 · Hoạt hình minh hoạ 2D
 
-**[Xem phim Fallow 89 giây](out/director/fallow.mp4)** · [Phòng duyệt và ghi chú](out/director/index.html) · [Đối chiếu 13 giây](out/director/compare.mp4) · [Phụ đề Việt](out/director/fallow.vi.srt)
+**[Xem phim Fallow 89 giây](out/episodes/02-ep01-long/fallow.mp4)** · [Phòng duyệt và ghi chú](out/episodes/02-ep01-long/index.html) · [Đối chiếu 13 giây](out/episodes/02-ep01-long/compare.mp4) · [Phụ đề Việt](out/episodes/02-ep01-long/fallow.vi.srt)
 
-Bản dài “Nghịch lý ngày sinh” dựng theo 4 chương, 15 nhịp và 295 mốc lời Việt. Từ hai tờ lịch đến mạng 253 cặp, mỗi hình giải quyết một phần câu hỏi. [Phân tích 11 đoạn của learn-01](docs/learn-01.md) và [khung dựng phim có lời](director/README.md) giải thích các quyết định. Dựng lại bằng `pnpm run director:build`. Để xem mẫu cạnh phim mới, chạy `pnpm run director:learn` với nguồn cục bộ rồi mở `out/director/learn.html`.
+Bản dài “Nghịch lý ngày sinh” dựng theo 4 chương, 15 nhịp và 295 mốc lời Việt. Từ hai tờ lịch đến mạng 253 cặp, mỗi hình giải quyết một phần câu hỏi. [Phân tích 11 đoạn của learn-01](docs/learn-01.md) và [khung dựng phim có lời](pipelines/director/README.md) giải thích các quyết định. Dựng lại bằng `pnpm run director:build`. Để xem mẫu cạnh phim mới, chạy `pnpm run director:learn` với nguồn cục bộ rồi mở `out/episodes/02-ep01-long/learn.html`.
 
-![Các cảnh của phim dài](out/director/storyboard.png)
+![Các cảnh của phim dài](out/episodes/02-ep01-long/storyboard.png)
 
 ## Thư viện chuyển động và tập thử
 
@@ -12,11 +12,11 @@ Bản dài “Nghịch lý ngày sinh” dựng theo 4 chương, 15 nhịp và 2
 
 ![12 cảnh động](out/motion/overview.png)
 
-[Xem EP01](out/EP01/episode_final.mp4) · [Đối chiếu hai bản](out/EP01/compare.mp4) · [Bộ hình tĩnh](gallery/index.html) · [Prompt](docs/prompt.md) · [Kế hoạch](docs/ke-hoach.md) · [63 công cụ](docs/cong-cu.md)
+[Xem 01-ep01-short](out/episodes/01-ep01-short/episode_final.mp4) · [Đối chiếu hai bản](out/episodes/01-ep01-short/compare.mp4) · [Bộ hình tĩnh](gallery/index.html) · [Prompt](docs/prompt.md) · [Kế hoạch](docs/ke-hoach.md) · [63 công cụ](docs/cong-cu.md)
 
-Tập thử “Nghịch lý ngày sinh” dài 13 giây. Người dẫn chọn hai người trong nhóm 23 người, nhận ra hai ngày sinh giống nhau, chờ khán giả đoán rồi đưa đáp án. [Kịch bản](episodes/EP01/episode_script.md) điều khiển thời gian. [Dàn cảnh](src/Birthday.tsx) giữ hai gương mặt trên cùng bảng suốt tập. [Chuyển động](src/performance.ts) tách khỏi [hình nhân vật](src/Host.tsx).
+Tập thử “Nghịch lý ngày sinh” dài 13 giây. Người dẫn chọn hai người trong nhóm 23 người, nhận ra hai ngày sinh giống nhau, chờ khán giả đoán rồi đưa đáp án. [Kịch bản](episodes/01-ep01-short/episode_script.md) điều khiển thời gian. [Dàn cảnh](episodes/01-ep01-short/scenes/Birthday.tsx) giữ hai gương mặt trên cùng bảng suốt tập. [Chuyển động](pipelines/remotion/performance.ts) tách khỏi [hình nhân vật](pipelines/remotion/Host.tsx).
 
-![Các nhịp chính](out/EP01/episode_final.sheet.png)
+![Các nhịp chính](out/episodes/01-ep01-short/episode_final.sheet.png)
 
 ## Dựng lại từ thư mục này
 
@@ -39,7 +39,7 @@ pnpm run test:baton
 | Duyệt nhanh có âm ở 960 × 540 | `pnpm produce preview EP01` |
 | Tách khâu xuất ProRes, phối âm và kiểm lại | `pnpm produce render EP01`, `pnpm produce master EP01`, `pnpm produce qa EP01` |
 | Kiểm tra media | `pnpm run probe public/episodes/EP01/vo.wav --fps=60` |
-| Đọc kết quả | [Timeline](out/EP01/timeline_sync.json), [QA MP4](out/EP01/episode_final.qa.json), [gậy chỉ](out/EP01/baton.qa.json) |
+| Đọc kết quả | [Timeline](out/episodes/01-ep01-short/timeline_sync.json), [QA MP4](out/episodes/01-ep01-short/episode_final.qa.json), [gậy chỉ](out/episodes/01-ep01-short/baton.qa.json) |
 | Sửa bản vẽ mẫu | [Mã xưởng](scripts/gallery.mjs), [giao diện](scripts/gallery.html), sau đó `pnpm run gallery` với gdk-pixbuf-thumbnailer và ImageMagick |
 | Tạo lại tài sản gốc | `pnpm run art` và `pnpm run sfx` ghi lại các SVG và âm thanh sinh sẵn. Sao lưu phần tự chỉnh trước khi chạy. |
 

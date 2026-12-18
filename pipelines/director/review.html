@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fallow · Phòng duyệt</title>
+<style>
+:root{--paper:#f2f5f5;--ink:#1e3040;--sea:#10766d;--light:#e1f2ee;--hot:#d55439;--rule:#dce5e6;--quiet:#566c76;--radius:15px;color:var(--ink);background:var(--paper);font:15px/1.4 Lato,system-ui,sans-serif}
+*{box-sizing:border-box}body,h1,h2,p,figure{margin:0}body{margin:auto;padding:0 clamp(14px,3.3vw,58px) 20px;max-width:1740px}button,a,select,textarea{color:inherit;font:inherit}button,select,a{cursor:pointer;font-weight:700;border-radius:8px;border:1px solid transparent;background:transparent;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 11px;white-space:nowrap}button:hover:not(:disabled),a:hover,select:hover{background:#edf4f3;color:var(--sea)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #ee9674;outline-offset:2px}[hidden]{display:none!important}
+svg{flex-shrink:0}button svg,a svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+header,.brand,.tools,.controls,.tabs,.timebar,.meta,.row,.legend,.entry{display:flex;align-items:center}header,.meta,.legend,.entry{justify-content:space-between}header{gap:18px;min-height:83px}.brand{gap:11px}.brand strong{font-size:24px;font-weight:900;letter-spacing:-.7px}.brand>svg{width:39px;height:39px}.brand small{padding-left:15px;margin-left:6px;border-left:1px solid #b9c7ca;font-size:15px;color:var(--quiet)}
+.tools{gap:11px;font-size:14px}.outline,select{border-color:#cddadc;background:white}.tools [aria-pressed=true],#repeat[aria-pressed=true]{background:var(--light);color:var(--sea);border-color:#86bfb6}
+h1{font-size:clamp(23px,2vw,32px);font-weight:900;letter-spacing:-.6px;line-height:1.2}.row{gap:14px;margin-bottom:17px;flex-wrap:wrap}.episode{color:var(--sea);font-weight:900;font-size:13px;letter-spacing:1px;border-right:1px solid #c1d2d2;padding-right:14px}.format{margin-left:auto;font-size:13px;color:var(--quiet)}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,27vw,380px);gap:20px;align-items:start}
+.deck,aside{background:white;border-radius:var(--radius);border:1px solid var(--rule);overflow:hidden;box-shadow:0 4px 14px #162f3f04}
+#player{background:#f8f9fa}#player:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#121e26}#player:fullscreen .transport{background:white}#player:fullscreen video{max-height:calc(100vh - 109px)}
+#media{display:flex;align-items:center;justify-content:center;position:relative;aspect-ratio:16/9}figure{flex:1;min-width:0;position:relative}video{display:block;width:100%;aspect-ratio:16/9;background:#f8f9fa;cursor:pointer}figcaption{font-weight:700;text-align:center;color:var(--quiet);background:white;padding:10px;font-size:14px;border-bottom:1px solid var(--rule)}#media:not(.twin) article,#media:not(.twin) #classic,#media:not(.twin) figcaption{display:none}.twin{gap:2px;background:#dce6e5}.empty{display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;text-align:center;position:absolute;inset:41px 0 0;background:#f8f9fa;font-size:14px;padding:12px}.empty div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.empty p{color:var(--quiet)}.empty button{font-size:13px;padding:6px 9px}
+.transport{background:white;padding:13px 19px 14px;border-block:1px solid var(--rule)}.timebar{position:relative;height:18px}.track{position:absolute;inset:6px 0;display:flex;gap:2px;border-radius:3px;overflow:hidden;pointer-events:none}.track i{background:#dbe5e7;position:relative}.track i::after{content:"";display:block;background:var(--sea);width:var(--done);height:100%}#marks{position:absolute;inset:0 7px;pointer-events:none}#marks i{position:absolute;width:6px;height:6px;background:var(--hot);top:-4px;border-radius:100%;transform:translateX(-50%)}
+input{margin:0;width:100%;position:relative;cursor:pointer;appearance:none;background:none}input::-webkit-slider-thumb{appearance:none;height:14px;width:14px;background:var(--sea);border-radius:50%;box-shadow:0 0 0 2px white}input::-moz-range-thumb{width:14px;height:14px;background:var(--sea);border-radius:50%}input::-moz-range-track{background:none}
+.controls{margin-top:8px;gap:7px;flex-wrap:wrap}.controls button{padding:7px}.controls button svg{width:20px;height:20px}.primary,#play{color:white;background:var(--sea)}.primary:hover:not(:disabled),#play:hover{background:#095c55;color:white}#play{border-radius:100%;padding:10px}.clock,.stamp,output{font-variant-numeric:tabular-nums}.clock{color:var(--quiet);font-size:13px;white-space:nowrap}output{color:var(--ink);font-size:14px;font-weight:900}.controls select,.controls button,.meta button{font-size:14px}select{padding:6px 8px}#repeat{margin-left:auto}
+.meta{padding:17px 20px;gap:16px;align-items:flex-start}h2{font-size:20px;font-weight:900;line-height:1.25}.meta p{margin-top:5px;color:var(--quiet)}#number{color:var(--sea);margin-right:9px}#mark{padding:9px 13px}.legend{gap:10px;margin:13px 2px 0;color:var(--quiet);font-size:13px;flex-wrap:wrap}.legend a{padding:0;color:var(--sea)}
+aside{display:flex;flex-direction:column;min-height:390px;max-height:calc(100vh - 159px)}.tabs{padding:0 16px;gap:20px;border-bottom:1px solid var(--rule)}.tabs button{border-radius:0;padding:16px 3px 13px;border-bottom:3px solid transparent;color:var(--quiet)}.tabs button[aria-pressed=true]{border-bottom-color:var(--sea);color:var(--sea);font-weight:900}.tabs small{background:#edf1f2;color:var(--quiet);border-radius:14px;line-height:20px;min-width:22px;padding:0 5px}.tabs [aria-pressed=true] small{color:var(--sea);background:var(--light)}
+#list,#notes{padding:0 11px 12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#cedbde transparent;flex:1}
+.chapter{display:block;font-weight:900;font-size:12px;color:var(--quiet);letter-spacing:.6px;text-transform:uppercase;padding:17px 8px 8px;white-space:normal;text-align:left}.shot{width:100%;display:flex;justify-content:flex-start;text-align:left;gap:11px;margin:2px auto;padding:8px;white-space:normal;border-radius:10px;line-height:1.26}.shot img,.fallback{width:30%;aspect-ratio:16/9;object-fit:cover;border:1px solid #dde7e6;border-radius:6px;flex-shrink:0}.fallback{display:grid;place-items:center;background:#f0f4f5;color:var(--sea)}.shot[aria-current=true]{background:var(--light);color:#085e57}.shot b{font-size:14px}.shot small{display:block;font-weight:400;color:var(--quiet);margin-top:4px;font-size:12px}.shot[aria-current=true] small{color:var(--sea)}
+form{background:#f6faf9;padding:14px 16px;border-bottom:1px solid var(--rule)}form label{font-weight:900;color:var(--sea);font-size:14px}textarea{width:100%;resize:vertical;border:1px solid #c1d5d2;border-radius:8px;padding:8px;display:block;margin:8px 0;font-size:14px}.entry button{font-size:14px;padding:6px 9px}.saved{padding:13px 6px;border-bottom:1px solid var(--rule)}.saved p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.saved small{color:var(--quiet);display:block;margin:0 0 5px 4px}.saved .entry button:first-child{color:var(--sea);padding-left:3px;font-weight:900}.saved button svg{width:16px;height:16px}.saved .entry button:nth-child(2){margin-left:auto}.saved .entry button:last-child{color:var(--hot)}.note-footer{padding:13px 16px;border-top:1px solid var(--rule);color:var(--quiet);font-size:13px}.note-footer button{margin-top:9px;width:100%;color:var(--sea)}#hint{padding:24px 12px;font-size:14px;color:var(--quiet)}
+@media(max-width:1100px){body{padding:0 19px 18px}main{gap:14px}.controls{gap:4px}.transport{padding:10px 12px}.meta{padding:14px}.controls button{padding:6px}#repeat span{display:none}.brand small{display:none}}
+@media(max-width:900px){main{grid-template-columns:1fr}aside{min-height:300px;max-height:520px}.brand small{display:none}.tools{gap:6px}.tools>*{padding:7px}header{min-height:69px}.shot img,.fallback{max-width:125px}.tabs{gap:22px}.legend{display:none}}
+@media(max-width:600px){body{padding:0 10px 15px}.brand strong{font-size:19px}.brand>svg{width:32px;height:32px}.brand{gap:5px}.format,.tools a span,.episode,.total{display:none}.row{margin-bottom:11px}.controls{gap:2px}#play{padding:7px}.controls button svg{width:17px;height:17px}.controls select{width:61px;padding:5px 2px}.controls button{padding:5px}.transport{padding:10px}.tools{font-size:13px}.meta{gap:8px;padding:13px}.meta p{font-size:14px}h2{font-size:17px}#mark{font-size:13px;padding:8px}#mark svg{display:none}#media.twin{flex-direction:column;aspect-ratio:auto}figure{width:100%}.empty{inset:39px 0 0}.tabs button{padding-block:11px}#player:fullscreen .twin video{max-height:calc(50vh - 99px)}}
+#media.twin{aspect-ratio:auto;background:#dae3e4;align-items:stretch}
+#syncInfo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eff6f4;color:#24554f;padding:12px 17px;font-size:14px}
+#syncInfo div{display:flex;gap:7px}#syncInfo button{font-size:13px;padding:6px 10px}
+#player:fullscreen .twin video{max-height:calc(100vh - 215px)}
+#player:fullscreen #media:not(.twin){aspect-ratio:auto}#player:fullscreen #media:not(.twin) video{max-height:calc(100vh - 109px)}
+@media(min-width:901px) and (max-height:850px){
+body{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center}
+main{grid-column:1/-1}header{display:contents}.brand small,.format,.episode{display:none}.brand{grid-column:1;grid-row:1;padding-right:20px}
+.tools{grid-column:2;grid-row:1;justify-self:end}.row{grid-column:2;grid-row:1;min-height:70px;margin:0;justify-self:start}
+h1{font-size:22px;padding-left:20px;border-left:1px solid #c4d1d4}.transport{padding:9px 15px 11px}.controls{margin-top:6px}.meta{padding:14px 17px}aside{max-height:calc(100vh - 88px)}
+#media:not(.twin){aspect-ratio:auto}#media:not(.twin) video{max-height:calc(100vh - 264px);object-fit:contain}
+}
+@media(max-width:600px){#syncInfo{font-size:13px;justify-content:center;padding:10px}#syncInfo span{text-align:center}#player:fullscreen .twin video{max-height:calc(50vh - 145px)}}
+</style></head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="-78 -78 156 156" aria-hidden="true"><!-- logo --></svg><strong>Fallow</strong><small>Phòng duyệt phim</small></div>
+  <nav class="tools"><button id="compare" class="outline" aria-pressed="false" data-icon="compare">So sánh 2 bản</button><a href="fallow.mp4" class="outline" download aria-label="Tải phim MP4" data-icon="download"><span>Tải MP4</span></a></nav>
+</header>
+<div class="row"><span class="episode">EP 01</span><h1 id="title"></h1><span class="format">Full HD &nbsp; · &nbsp; 60 fps &nbsp; · &nbsp; Tiếng Việt</span></div>
+<main>
+<section>
+<div class="deck">
+<div id="player">
+  <div id="media">
+    <figure><figcaption>Bản mới · 89 giây</figcaption><video id="movie" src="fallow.mp4" playsinline preload="auto" aria-label="Bản dựng đầy đủ"></video></figure>
+    <figure id="classic"><figcaption>Bản cũ · 13 giây</figcaption><video id="old" src="../01-ep01-short/episode_final.mp4" playsinline preload="metadata" muted aria-label="Bản cũ, tắt tiếng"></video>
+      <article id="empty" class="empty" hidden><b>Đoạn riêng của bản mới</b><p>Chọn phần có cùng lời đọc để so sánh.</p></article>
+    </figure>
+  </div>
+  <div id="syncInfo" hidden><span>Ghép theo lời đọc · Chỉ phát tiếng bản mới</span>
+    <div><button class="outline" id="intro">Mở đầu</button><button class="outline" id="answer">Đáp án</button></div>
+  </div>
+  <div class="transport">
+    <div class="timebar"><div class="track" id="track"></div><div id="marks"></div><input type="range" min="0" value="0" step="1" id="seek" aria-label="Tua phim theo khung"></div>
+    <div class="controls">
+      <button id="play" title="Phát hoặc dừng (phím cách)" aria-label="Phát" data-icon="play"></button>
+      <button id="prev" aria-label="Lùi một khung" title="Lùi một khung (←)" data-icon="prev"></button>
+      <button id="next" aria-label="Tiến một khung" title="Tiến một khung (→)" data-icon="next"></button>
+      <span class="clock"><output id="clock"></output><span class="total"> / <span id="length"></span></span></span>
+      <button id="repeat" title="Lặp cảnh đang chọn (L)" aria-label="Lặp cảnh" aria-pressed="false" data-icon="repeat"><span>Lặp cảnh</span></button>
+      <select id="rate" aria-label="Tốc độ phát"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+      <button id="sound" title="Bật hoặc tắt tiếng" aria-label="Tắt tiếng" data-icon="sound"></button>
+      <button id="full" title="Toàn màn hình" aria-label="Toàn màn hình" data-icon="full"></button>
+    </div>
+  </div>
+</div>
+<div class="meta">
+  <div><h2><span id="number"></span><span id="shotTitle"></span></h2><p id="focus"></p></div>
+  <button id="mark" class="primary" data-icon="plus" title="Đánh dấu thời điểm hiện tại (M)">Ghi chú</button>
+</div>
+</div>
+<div class="legend"><span id="tips">Phím cách để phát hoặc dừng &nbsp; · &nbsp; ← → từng khung &nbsp; · &nbsp; M ghi chú &nbsp; · &nbsp; L lặp cảnh</span><span><a href="fallow.vi.srt" download>Phụ đề Việt</a> &nbsp; · &nbsp; <a href="../01-ep01-short/episode_final.mp4">Xem bản cũ ↗</a></span></div>
+</section>
+<aside>
+  <nav class="tabs" aria-label="Nội dung phim">
+    <button id="showShots" aria-pressed="true">Phân cảnh <small id="count"></small></button>
+    <button id="showNotes" aria-pressed="false">Ghi chú <small id="noteCount"></small></button>
+  </nav>
+  <div id="list"></div>
+  <form id="editor" hidden>
+    <label for="memo" id="when"></label>
+    <textarea id="memo" rows="3" placeholder="Điều cần chỉnh ở đây…" maxlength="2500"></textarea>
+    <div class="entry"><button type="button" id="cancel">Huỷ</button><button type="submit" class="primary">Lưu mốc</button></div>
+  </form>
+  <div id="notes" hidden></div>
+  <div class="note-footer" id="exportArea" hidden><p id="status" role="status">Ghi chú được lưu trên trình duyệt này.</p>
+    <button id="export" class="outline" data-icon="download">Xuất ghi chú (.md)</button>
+  </div>
+</aside>
+</main>
+<script>
+'use strict';
+const story = /* story */;
+const {shots,chapters,duration,sync}=story;
+const $=id=>document.getElementById(id);
+const shapes={
+  compare:'M3 4h18v16H3zM12 4v16',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  play:'M6 3 20 12 6 21z',pause:'M6 4h3v16H6zM15 4h3v16h-3z',prev:'M6 5v14M19 5 9 12l10 7z',next:'M18 5v14M5 5l10 7-10 7z',
+  repeat:'M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1m4 11-4-4 4-4m-4 4h14a4 4 0 0 0 4-4v-1',
+  sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6',
+  full:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',plus:'M12 5v14m-7-7h14',
+  edit:'M5 15 16 4l4 4L9 19l-5 1zM14 6l4 4',remove:'M4 6h16M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7'
+};
+function icon(el,name){
+  el.querySelector('svg')?.remove();
+  el.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" d="'+shapes[name]+'"/></svg>');
+}
+document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
+if(!document.fullscreenEnabled)$('full').hidden=true;
+function make(parent,tag,text,cls=''){
+  const el=document.createElement(tag);
+  if (text!==null) el.textContent=text;
+  el.className=cls;parent.append(el);return el;
+}
+const fps=story.fps || 60,last=Math.round(duration*fps)-1, movie=$('movie'),old=$('old');
+const pad=n=>String(n).padStart(2,'0');
+const format=(frame,precise=false)=>pad(Math.floor(frame/(fps*60)))+':'+pad(Math.floor(frame/fps)%60)+(precise?':'+pad(frame%fps):'');
+const shotIndex=f=>Math.max(0,shots.findLastIndex(s=>f>=Math.round(s.at*fps)));
+const answerStart = Math.max(sync.long - .2, shots[shotIndex(Math.round(sync.long*fps))].at);
+const start=i=>Math.round((shots[i]?.at??duration)*fps);
+const frame=()=>Math.max(0,Math.min(last,Math.floor(movie.currentTime*fps+.001)));
+let seen=-1,selected=-1,loop=false,twin=false,oldLive=false,animation=0;
+$('title').textContent=story.title;
+document.title=story.title+' · Fallow';
+$('seek').max=last;
+$('length').textContent=format(last+1);
+$('count').textContent=shots.length;
+$('clock').title='Phút, giây và số khung trong giây';
+const rows=[],segments=[];
+let chap=0;
+for (const [i,s] of shots.entries()){
+  while(chap<chapters.length && chapters[chap].at<=s.at){
+    const chapter=chapters[chap++];
+    make($('list'),'button',pad(chap)+'   /   '+chapter.title,'chapter').onclick=()=>seek(Math.round(chapter.at*fps));
+  }
+  const b=make($('list'),'button',null,'shot');
+  if(s.thumb){const img=make(b,'img',null);img.alt='';img.src=s.thumb;}
+  else make(b,'span',pad(i+1),'fallback');
+  const text=make(b,'span',null);
+  make(text,'b',s.title);
+  make(text,'small',format(start(i),true)+' – '+format(start(i+1),true));
+  b.title=[s.role,s.layout].filter(Boolean).join(' · ');
+  b.onclick=()=>seek(start(i));
+  rows.push(b);
+  const seg=make($('track'),'i',null);
+  seg.style.flex=String(start(i+1)-start(i));
+  segments.push(seg);
+}
+function scrollShot(){
+  const pane=$('list'), row=rows[selected];
+  if(pane.hidden||!row)return;
+  const a=pane.getBoundingClientRect(),b=row.getBoundingClientRect();
+  if(b.top<a.top || b.bottom>a.bottom)pane.scrollTop += b.top-a.top-a.height*.35;
+}
+function syncOld(force=false){
+  if(!twin){if(!old.paused)old.pause();oldLive=false;return;}
+  // Include the few silent frames leading into the answer shot when paused on its first frame.
+  const t=movie.currentTime,at=t<sync.short?t:t>=answerStart?t-sync.long+sync.short:-1;
+  const active=at>=0 && at<(Number.isFinite(old.duration)?old.duration:13);
+  $('empty').hidden=active && !old.error;
+  if(!active||old.error){if(!old.paused)old.pause();oldLive=false;return;}
+  if(!oldLive||force||Math.abs(old.currentTime-at)>(movie.paused ? .009 : .085))old.currentTime=at;
+  if(movie.paused)old.pause();
+  else if(old.paused&&!old.ended)old.play().catch(()=>{});
+  oldLive=true;
+}
+function paint(force=false){
+  const f=frame();
+  if(f===seen&&!force)return;
+  seen=f;
+  const i=shotIndex(f);
+  if(i!==selected){
+    segments.forEach((s,j)=>s.style.setProperty('--done',j<i?'100%':'0%'));
+    if(selected>=0) rows[selected].removeAttribute('aria-current');
+    selected=i;rows[i].setAttribute('aria-current','true');
+    $('number').textContent=pad(i+1);
+    $('shotTitle').textContent=shots[i].title;
+    $('focus').textContent=shots[i].focus || shots[i].role || '';
+    scrollShot();
+  }
+  $('seek').value=f;
+  $('clock').textContent=format(f,true);
+  $('seek').setAttribute('aria-valuetext',format(f,true));
+  segments[i].style.setProperty('--done',100*(f-start(i)+1)/(start(i+1)-start(i))+'%');
+  syncOld(force);
+}
+function seek(f){
+  movie.currentTime=(Math.max(0,Math.min(last,f))+.01)/fps;
+  paint(true);
+}
+function toggle(){
+  if(movie.paused){
+    if(movie.ended)seek(loop?start(selected):0);
+    movie.play().catch(e=>{if(e.name!=='AbortError')$('tips').textContent='Không mở được phim. Kiểm tra tệp fallow.mp4 cùng thư mục.'});
+  }else movie.pause();
+}
+function step(delta){movie.pause();seek(frame()+delta);}
+function tick(){
+  if(movie.paused)return;
+  if(loop && !movie.seeking && frame()>=start(selected+1))seek(start(selected));
+  paint();animation=requestAnimationFrame(tick);
+}
+old.onerror=()=>{$('empty').innerHTML='<b>Không mở được phim cũ</b><p>Kiểm tra tệp ../01-ep01-short/episode_final.mp4.</p>';};
+movie.onplay=()=>{icon($('play'),'pause');$('play').ariaLabel='Tạm dừng';syncOld(true);tick();};
+movie.onpause=()=>{cancelAnimationFrame(animation);old.pause();icon($('play'),'play');$('play').ariaLabel='Phát';paint(true);};
+movie.onended=()=>{if(loop){seek(start(selected));toggle();}};
+movie.onseeked=()=>paint(true);
+movie.onloadedmetadata=()=>paint(true);
+movie.onerror=()=>{$('tips').textContent='Không đọc được fallow.mp4. Hãy mở trang cùng thư mục với phim.';};
+$('seek').oninput=e=>seek(+e.target.value);
+$('play').onclick=movie.onclick=old.onclick=toggle;
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('repeat').onclick=()=>{$('repeat').setAttribute('aria-pressed',String(loop=!loop));};
+$('rate').onchange=e=>{old.playbackRate=movie.playbackRate=+e.target.value;};
+$('sound').onclick=()=>{movie.muted=!movie.muted;icon($('sound'),movie.muted?'mute':'sound');$('sound').ariaLabel=movie.muted?'Bật tiếng':'Tắt tiếng';};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('player').requestFullscreen();
+$('compare').onclick=()=>{
+  twin=!twin;$('syncInfo').hidden=!twin;$('media').classList.toggle('twin',twin);$('compare').setAttribute('aria-pressed',String(twin));syncOld(true);
+};
+$('intro').onclick=()=>seek(0);
+$('answer').onclick=()=>seek(Math.ceil(sync.long*fps));
+const key='fallow-review:EP01-long:'+duration;
+let notes=[],draft=null;
+const volatile=()=>{$('status').textContent='Trình duyệt chặn lưu cục bộ. Hãy xuất ghi chú trước khi đóng trang.';};
+try{
+  const saved=JSON.parse(localStorage.getItem(key)||'[]');
+  notes=saved.filter(n=>Number.isInteger(n.frame)&&n.frame>=0&&n.frame<=last&&typeof n.text==='string');
+}catch{volatile();}
+function tab(open){
+  $('showNotes').setAttribute('aria-pressed',String(open));
+  $('showShots').setAttribute('aria-pressed',String(!open));
+  $('list').hidden=open;$('notes').hidden=$('exportArea').hidden=!open;
+  $('editor').hidden=!open || !draft;
+  if(!open)scrollShot();
+}
+function edit(n=null){
+  movie.pause();
+  if(document.fullscreenElement)document.exitFullscreen();
+  draft={frame:n?.frame??frame(),original:n};
+  $('when').textContent=format(draft.frame,true)+'  ·  Cảnh '+pad(shotIndex(draft.frame)+1);
+  $('memo').value=n?.text??'';
+  tab(true);$('memo').focus();
+}
+function saveNotes(){
+  notes.sort((a,b)=>a.frame-b.frame);
+  try{localStorage.setItem(key,JSON.stringify(notes));}catch{volatile();}
+  drawNotes();
+}
+function drawNotes(){
+  $('notes').replaceChildren();$('marks').replaceChildren();
+  $('noteCount').textContent=notes.length;$('export').disabled=!notes.length;
+  if(!notes.length)make($('notes'),'p','Dừng ở khung hình cần sửa rồi nhấn M. Để trống nội dung nếu bạn chỉ muốn đánh dấu thời điểm.').id='hint';
+  for(const n of notes){
+    make($('marks'),'i',null).style.left=100*n.frame/last+'%';
+    const item=make($('notes'),'div',null,'saved'), bar=make(item,'div',null,'entry');
+    make(bar,'button',format(n.frame,true),'stamp').onclick=()=>{movie.pause();seek(n.frame);};
+    for(const [name,label,action] of [
+      ['edit','Sửa ghi chú',()=>edit(n)],
+      ['remove','Xoá ghi chú',()=>{if(confirm('Xoá ghi chú ở '+format(n.frame,true)+'?')){
+        if(draft?.original===n)$('cancel').click();
+        notes.splice(notes.indexOf(n),1);saveNotes();
+      }}]
+    ]){
+      const b=make(bar,'button',null);icon(b,name);b.title=b.ariaLabel=label;b.onclick=action;
+    }
+    make(item,'small',shots[shotIndex(n.frame)].title);
+    make(item,'p',n.text||'Đã đánh dấu');
+  }
+}
+$('editor').onsubmit=e=>{
+  e.preventDefault();
+  const n={frame:draft.frame,text:$('memo').value.trim()};
+  if(draft.original)Object.assign(draft.original,n);else notes.push(n);
+  $('cancel').click();saveNotes();
+};
+$('cancel').onclick=()=>{draft=null;$('editor').hidden=true;};
+$('mark').onclick=()=>edit();
+$('showNotes').onclick=()=>tab(true);
+$('showShots').onclick=()=>tab(false);
+$('export').onclick=()=>{
+  const lines=['# '+story.title+' · Ghi chú duyệt phim','', 'Fallow · EP01 dài · 60 fps · Khung đầu tiên mang số 0',''];
+  for(const n of notes){
+    const i=shotIndex(n.frame);
+    lines.push('## '+(n.frame/fps).toFixed(3)+' s · Khung '+n.frame+' · '+pad(i+1)+' '+shots[i].title,'',n.text||'Đã đánh dấu','');
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
+  a.download='Fallow-EP01-ghi-chu.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('textarea,input:not([type=range]),select')||e.altKey||e.ctrlKey||e.metaKey)return;
+  const actions={ArrowLeft:()=>step(-1),ArrowRight:()=>step(1),KeyL:()=>$('repeat').click(),KeyM:()=>edit(),Space:toggle};
+  if(e.code==='Space' && e.target.matches('button,a') && e.target.matches(':focus-visible'))return;
+  if(actions[e.code]){e.preventDefault();actions[e.code]();}
+});
+paint(true);drawNotes();
+</script>
+</body></html>

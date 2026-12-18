@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440"><rect width="1200" height="440" fill="#f8f9fa"/><g transform="translate(210 188) rotate(0) scale(1)"><g transform="translate(0 0) rotate(0) scale(1.9)"><g stroke="none" fill="#1c2b38">
+   <circle r="72" stroke="#1c2b38" stroke-width="5"/>
+   <path d="M-68 1 A68 68 0 0 1 41 -54 M55 -39 A68 68 0 0 1 67 13" fill="none" stroke="#f5f7f6" stroke-width="2.8"/>
+   <g fill="#f5f7f6">
+    <path d="M-68 5 L-55 10 L-48 26 L-38 29 L-26 51 L-29 37 L-21 39 L-15 45 L2 49 L18 66 A68.4 68.4 0 0 1 -68 5Z"/>
+    <path d="M-51 12 L-31 17 L-23 23 L-14 23 L-7 27 L12 33 L-14 41 L-19 36 L-31 33 L-36 26 L-46 23Z"/>
+    <path d="M-7 43 L16 35 Q20 34 21 30 L28 29 L33 23 L40 22 L48 17 L66 18 A68.4 68.4 0 0 1 22 65 L4 46Z"/>
+    <path d="M-40 10 Q-37 -10 -15 -6 Q4 -2 7 -16 Q9 -27 20 -24 Q32 -21 28 -30 Q24 -39 36 -44 Q57 -53 44 -70 C60 -64 61 -46 46 -38 Q36 -33 42 -26 C48 -16 38 -10 29 -11 Q19 -13 17 -6 Q13 11 -13 4 Q-31 -3 -40 10Z" stroke="#1c2b38" stroke-width="1.6"/>
+   </g>
+   
+  </g></g><text x="0" y="195" font-family="Lato" font-weight="bold" font-size="24" text-anchor="middle" fill="#213242">A   /   Biểu tượng</text></g><g transform="translate(600 188) rotate(0) scale(1)"><g transform="translate(0 0) rotate(0) scale(1.9)"><g stroke="none" fill="#1c2b38">
+   <circle r="72" stroke="#1c2b38" stroke-width="5"/>
+   <path d="M-68 1 A68 68 0 0 1 41 -54 M55 -39 A68 68 0 0 1 67 13" fill="none" stroke="#f5f7f6" stroke-width="2.8"/>
+   <g fill="#f5f7f6">
+    <path d="M-68 5 L-55 10 L-48 26 L-38 29 L-26 51 L-29 37 L-21 39 L-15 45 L2 49 L18 66 A68.4 68.4 0 0 1 -68 5Z"/>
+    <path d="M-51 12 L-31 17 L-23 23 L-14 23 L-7 27 L12 33 L-14 41 L-19 36 L-31 33 L-36 26 L-46 23Z"/>
+    <path d="M-7 43 L16 35 Q20 34 21 30 L28 29 L33 23 L40 22 L48 17 L66 18 A68.4 68.4 0 0 1 22 65 L4 46Z"/>
+    <path d="M-40 10 Q-37 -10 -15 -6 Q4 -2 7 -16 Q9 -27 20 -24 Q32 -21 28 -30 Q24 -39 36 -44 Q57 -53 44 -70 C60 -64 61 -46 46 -38 Q36 -33 42 -26 C48 -16 38 -10 29 -11 Q19 -13 17 -6 Q13 11 -13 4 Q-31 -3 -40 10Z" stroke="#1c2b38" stroke-width="1.6"/>
+   </g>
+   <g fill="#f5f7f6" opacity="1" stroke="#1c2b38" stroke-width="0" paint-order="stroke fill"><ellipse cx="28" cy="3" rx="4.6" ry="8.6"/><ellipse cx="52" cy="1" rx="4.2" ry="8.1"/></g>
+   
+
+  </g></g><text x="0" y="195" font-family="Lato" font-weight="bold" font-size="24" text-anchor="middle" fill="#213242">B   /   Người dẫn</text></g><g transform="translate(990 188) rotate(0) scale(1)"><g transform="translate(0 0) rotate(0) scale(1.9)"><g stroke="none" fill="#f5f7f6">
+   <circle r="72" stroke="#1c2b38" stroke-width="5"/>
+   <path d="M-68 1 A68 68 0 0 1 41 -54 M55 -39 A68 68 0 0 1 67 13" fill="none" stroke="#1c2b38" stroke-width="2.8"/>
+   <g fill="#1c2b38">
+    <path d="M-68 5 L-55 10 L-48 26 L-38 29 L-26 51 L-29 37 L-21 39 L-15 45 L2 49 L18 66 A68.4 68.4 0 0 1 -68 5Z"/>
+    <path d="M-51 12 L-31 17 L-23 23 L-14 23 L-7 27 L12 33 L-14 41 L-19 36 L-31 33 L-36 26 L-46 23Z"/>
+    <path d="M-7 43 L16 35 Q20 34 21 30 L28 29 L33 23 L40 22 L48 17 L66 18 A68.4 68.4 0 0 1 22 65 L4 46Z"/>
+    <path d="M-40 10 Q-37 -10 -15 -6 Q4 -2 7 -16 Q9 -27 20 -24 Q32 -21 28 -30 Q24 -39 36 -44 Q57 -53 44 -70 C60 -64 61 -46 46 -38 Q36 -33 42 -26 C48 -16 38 -10 29 -11 Q19 -13 17 -6 Q13 11 -13 4 Q-31 -3 -40 10Z" stroke="#f5f7f6" stroke-width="1.6"/>
+   </g>
+   <g fill="#1c2b38" opacity="1" stroke="#f5f7f6" stroke-width="0" paint-order="stroke fill"><ellipse cx="28" cy="3" rx="4.6" ry="8.6"/><ellipse cx="52" cy="1" rx="4.2" ry="8.1"/></g>
+   
+
+  </g></g><text x="0" y="195" font-family="Lato" font-weight="bold" font-size="24" text-anchor="middle" fill="#213242">C   /   Nét mực</text></g></svg>

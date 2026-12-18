@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fallow · Đối chiếu cách dựng</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.45 Lato,system-ui,sans-serif;color:#213242;margin:0 auto;background:#f2f5f5;max-width:1660px;padding:25px 3vw 40px}
+header,nav,.toolbar,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid #cbdad7;padding-bottom:15px}h1,h2,p,figure{margin:0}h1{font-size:clamp(23px,3vw,34px);font-weight:900}h2{font-size:clamp(21px,2vw,29px);font-weight:900}
+nav{margin:20px 0;gap:6px;justify-content:start}a,button{font:inherit;font-size:16px;font-weight:800;color:#075f58;cursor:pointer}button{border:1px solid #c2d7d4;padding:8px 15px;background:white;border-radius:10px}
+button:hover{background:#e0ecea}button[aria-current=true],.primary{background:#09756b;border-color:#09756b;color:white}.primary:hover{background:#086158}
+main{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:17px}
+figure{overflow:hidden;border:1px solid #cedeDC;border-radius:15px;background:white}figcaption{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;color:#49676b;font-weight:900;font-size:15px}b{font-variant-numeric:tabular-nums;color:#086b63}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#172e3b}p{padding:16px 20px 20px}footer{font-size:15px;color:#49676b;margin-top:15px}
+@media(max-width:760px){main{grid-template-columns:1fr}body{padding-top:16px;font-size:16px}button{padding:7px 11px}nav{margin:14px 0}.toolbar{gap:8px}}
+</style>
+<header><h1>Fallow &nbsp; / &nbsp; Đối chiếu cách dựng</h1><a href="index.html">Ghi chú trên phim Fallow →</a></header>
+<nav aria-label="11 đoạn đối chiếu"></nav>
+<div class="toolbar"><h2></h2><div><button id="reset">Về mốc</button> <button class="primary" id="play">Phát cả hai</button></div></div>
+<main>
+<figure><figcaption>LEARN-01 &nbsp; · &nbsp; Mẫu <b></b></figcaption><video controls muted playsinline preload="auto" src="SOURCE_URL"></video><p></p></figure>
+<figure><figcaption>FALLOW &nbsp; · &nbsp; Bản 89 giây <b></b></figcaption><video controls playsinline preload="auto" src="fallow.mp4"></video><p></p></figure>
+</main>
+<footer>Ghép theo cách kể. Hai phim có chủ đề và độ dài khác nhau. Mặc định chỉ phát tiếng Fallow.</footer>
+<script>
+const pairs=/* PAIRS */;
+const all=k=>[...document.querySelectorAll(k)],videos=all('video'),button=document.querySelector('#play');
+const stamp=t=>[Math.floor(t/60),Math.floor(t%60)].map(x=>String(x).padStart(2,'0')).join(':');
+let current=0;
+function choose(i){
+ current=i;const pair=pairs[i];
+ all('nav button').forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
+ document.querySelector('h2').textContent=pair.title;
+ videos.forEach((v,j)=>{
+   v.pause();const t=j?pair.film:pair.source;
+   const seek=()=>{v.currentTime=t};
+   if(v.readyState)seek();else v.onloadedmetadata=seek;
+   all('b')[j].textContent=stamp(t);
+   all('p')[j].textContent=j?pair.use:pair.see;
+ });
+ button.textContent='Phát cả hai';
+}
+pairs.forEach((p,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0');b.title=p.title;b.setAttribute('aria-label',b.textContent+' '+p.title);b.onclick=()=>choose(i);document.querySelector('nav').append(b)});
+document.querySelector('#reset').onclick=()=>choose(current);
+button.onclick=async()=>{
+ if(videos.some(v=>!v.paused)){videos.forEach(v=>v.pause());return}
+ if(videos.some(v=>v.ended))choose(current);
+ try{await Promise.all(videos.map(v=>v.play()))}catch{document.querySelector('footer').textContent='Kiểm tra hai tệp cục bộ và trình duyệt hỗ trợ VP9 và H.264.'}
+};
+videos.forEach(v=>{v.onplay=v.onpause=()=>button.textContent=videos.some(u=>!u.paused)?'Tạm dừng':'Phát cả hai'});
+choose(0);
+</script></html>

@@ -1,0 +1,136 @@
+{
+  "$schema": "stickman_explainer/sfx_registry_v1",
+  "global_audio_rules": {
+    "max_sfx_ceiling_db": -12,
+    "default_low_pass_hz": 9000,
+    "voice_ducking_priority": true
+  },
+  "sfx": {
+    "SFX:paper_stick": {
+      "category": "paper_tactile",
+      "desc": "Tiếng giấy sột soạt nhẹ kết hợp tiếng dán băng dính êm",
+      "file": "/assets/sfx/tactile/paper_tape_stick_soft.wav",
+      "gain_db": -14,
+      "pitch_variance": 0.05,
+      "low_pass_hz": 8500,
+      "sync_to_duration": false
+    },
+    "SFX:paper_slide": {
+      "category": "paper_tactile",
+      "desc": "Tiếng tờ giấy trượt nhẹ trên mặt bàn phẳng",
+      "file": "/assets/sfx/tactile/paper_slide_smooth.wav",
+      "gain_db": -16,
+      "pitch_variance": 0.04,
+      "low_pass_hz": 8000,
+      "sync_to_duration": true
+    },
+    "SFX:marker_circle": {
+      "category": "drawing",
+      "desc": "Tiếng bút dạ đầu mềm lướt vòng tròn trên bảng trắng",
+      "file": "/assets/sfx/tactile/felt_marker_circle_soft.wav",
+      "gain_db": -15,
+      "pitch_variance": 0.03,
+      "low_pass_hz": 7500,
+      "sync_to_duration": true
+    },
+    "SFX:marker_underline": {
+      "category": "drawing",
+      "desc": "Tiếng bút dạ gạch một đường dứt khoát, êm tai",
+      "file": "/assets/sfx/tactile/felt_marker_stroke_short.wav",
+      "gain_db": -15,
+      "pitch_variance": 0.05,
+      "low_pass_hz": 7500,
+      "sync_to_duration": true
+    },
+    "SFX:text_pop": {
+      "category": "ui_wood",
+      "desc": "Tiếng gõ gỗ/phím cơ trầm ấm khi số liệu hoặc chữ nổi xuất hiện",
+      "file": "/assets/sfx/tactile/wood_tap_warm.wav",
+      "gain_db": -13,
+      "pitch_variance": 0.08,
+      "low_pass_hz": 9000,
+      "sync_to_duration": false
+    },
+    "SFX:step_soft": {
+      "category": "character",
+      "desc": "Tiếng bước chân hoặc nhảy tiếp đất rất nhẹ trên nền giấy",
+      "file": "/assets/sfx/tactile/soft_tap_step.wav",
+      "gain_db": -18,
+      "pitch_variance": 0.1,
+      "low_pass_hz": 6500,
+      "sync_to_duration": false
+    },
+    "SFX:heavy_drag": {
+      "category": "character",
+      "desc": "Tiếng kéo vật nặng có độ ma sát trầm ấm khi lôi bảng biểu lớn",
+      "file": "/assets/sfx/tactile/cardboard_heavy_drag.wav",
+      "gain_db": -15,
+      "pitch_variance": 0.04,
+      "low_pass_hz": 6000,
+      "sync_to_duration": true
+    },
+    "SFX:think_pop": {
+      "category": "reaction",
+      "desc": "Tiếng bọt khí/gỗ rất khẽ tạo nhịp hài hước khi người que khựng lại",
+      "file": "/assets/sfx/tactile/bubble_wood_subtle.wav",
+      "gain_db": -16,
+      "pitch_variance": 0.05,
+      "low_pass_hz": 8000,
+      "sync_to_duration": false
+    },
+    "SFX:sweep_whoosh_soft": {
+      "category": "transition",
+      "desc": "Tiếng gió giấy dịu nhẹ khi quét sạch nội dung cũ khỏi màn hình",
+      "file": "/assets/sfx/tactile/paper_whoosh_gentle.wav",
+      "gain_db": -15,
+      "pitch_variance": 0.05,
+      "low_pass_hz": 7000,
+      "sync_to_duration": false
+    },
+    "SFX:camera_glide_subtle": {
+      "category": "transition",
+      "desc": "Âm thanh chuyển động thấu kính cực nhẹ khi camera zoom in/out sâu",
+      "file": "/assets/sfx/tactile/lens_air_subtle.wav",
+      "gain_db": -20,
+      "pitch_variance": 0.02,
+      "low_pass_hz": 5500,
+      "sync_to_duration": true
+    },
+    "SFX:card_slide_soft": {
+      "category": "paper_tactile",
+      "desc": "Tiếng thẻ giấy hoặc khung video trượt êm vào vị trí neo",
+      "file": "/assets/sfx/tactile/paper_card_slide.wav",
+      "gain_db": -14,
+      "pitch_variance": 0.05,
+      "low_pass_hz": 9000,
+      "sync_to_duration": true
+    },
+    "SFX:switch_click_warm": {
+      "category": "ui_wood",
+      "desc": "Tiếng công tắc gỗ bấm ấm áp khi chạm nút play",
+      "file": "/assets/sfx/tactile/wood_button_click.wav",
+      "gain_db": -13,
+      "pitch_variance": 0.04,
+      "low_pass_hz": 8500,
+      "sync_to_duration": false
+    },
+    "SFX:tape_pause_soft": {
+      "category": "ui_wood",
+      "desc": "Tiếng chốt băng cassette dịu nhẹ khi dừng khung hình",
+      "file": "/assets/sfx/tactile/cassette_pause_thud.wav",
+      "gain_db": -14,
+      "pitch_variance": 0.03,
+      "low_pass_hz": 8000,
+      "sync_to_duration": false
+    },
+    "SFX:bubble_pop_warm": {
+      "category": "reaction",
+      "desc": "Tiếng bật nút bần trầm ấm khi triệu hồi ảnh động GIF",
+      "file": "/assets/sfx/tactile/cork_pop_muted.wav",
+      "gain_db": -15,
+      "pitch_variance": 0.05,
+      "low_pass_hz": 8500,
+      "sync_to_duration": false
+    }
+  }
+}

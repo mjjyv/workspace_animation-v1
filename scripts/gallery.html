@@ -1,0 +1,23 @@
+<!doctype html><html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V2 · Xưởng phân cảnh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f3;color:#213242;font:16px/1.5 Lato,system-ui,sans-serif}main{max-width:1450px;margin:auto;padding:24px 4vw}header,.tools,.info{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #cfdbda;padding-bottom:16px;margin-bottom:20px}h1{font-size:24px;margin:0;letter-spacing:-.5px}h1 b,small{color:#14726c}small{font-size:14px;font-weight:700}button,select,.dl{font:inherit;border:1px solid #bdcccb;background:white;padding:8px 14px;border-radius:8px;cursor:pointer;color:inherit;text-decoration:none}.dl{background:#146e65;color:white;border-color:#146e65}input{width:34px;height:31px;padding:0;border:0;vertical-align:middle;cursor:pointer}section{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px}#scene{background:#f8f9fa;border-radius:14px;overflow:hidden;border:1px solid #d8e1e0}svg{display:block;width:100%;height:auto}aside{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}aside button{font-size:12px;padding:4px 4px 7px;overflow:hidden;text-align:left}aside button[aria-pressed=true]{outline:2px solid #168579}aside svg{margin-bottom:4px}aside b{font-size:11px;color:#14726c;margin:0 4px}.info{margin-top:17px}h2,p{margin:0}h2{font-size:23px}p{margin-top:5px;max-width:72ch}.tools{font-size:14px}label{display:flex;align-items:center;gap:6px}#size{width:105px;accent-color:#178379}@media(max-width:940px){section{display:block}aside{margin-top:18px;grid-template-columns:repeat(4,1fr)}}@media(max-width:600px){aside{grid-template-columns:repeat(2,1fr)}.tools{gap:7px}main{padding:16px}}
+</style>
+<main><header><h1><b>V2</b> &nbsp; Xưởng phân cảnh</h1><div class="tools"><label>Đầu <select id="style"><option value="seal">A · Biểu tượng</option><option value="mime" selected>B · Người dẫn</option><option value="paper">C · Nét mực</option></select></label><label>Cỡ <input type="range" min="80" max="120" value="100" id="size"></label><label>Xanh <input type="color" value="#178379" id="sea"></label><label>Nhấn <input type="color" value="#e36548" id="warm"></label><button id="reset">Đặt lại</button><a class="dl" id="save" download>Tải SVG</a></div></header>
+<section><div><div id="scene"></div><div class="info"><div><small id="shot"></small><h2 id="name"></h2></div><div><button id="prev" aria-label="Cảnh trước">←</button> <button id="next" aria-label="Cảnh sau">→</button></div></div><p id="note"></p></div><aside></aside></section></main>
+<script>
+const scenes=/*SCENES*/,heads=/*HEADS*/,get=id=>document.getElementById(id);
+let index=0,url;
+function show(i){
+ index=(i+scenes.length)%scenes.length;const d=scenes[index],root=get('scene');
+ root.innerHTML=d.body.replaceAll('#178379',get('sea').value).replaceAll('#e36548',get('warm').value);
+ const head=root.querySelector('#head');if(get('style').value!=='mime')head.innerHTML=heads[get('style').value];
+ head.setAttribute('transform','scale('+Number(get('size').value)/100+')');
+ get('name').textContent=d.name;get('shot').textContent=d.number+' / 12   ·   '+d.shot;get('note').textContent=d.note;
+ document.querySelectorAll('aside button').forEach((el,n)=>el.setAttribute('aria-pressed',n===index));
+ if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([root.innerHTML],{type:'image/svg+xml'}));get('save').href=url;get('save').download=d.slug+'-'+get('style').value+'.svg';
+}
+scenes.forEach((d,i)=>{const el=document.createElement('button');el.innerHTML=d.body.replaceAll('id="head"','').replaceAll('id="host"','')+'<b>'+d.number+'</b>'+d.name;el.onclick=()=>show(i);document.querySelector('aside').append(el)});
+get('prev').onclick=()=>show(index-1);get('next').onclick=()=>show(index+1);document.querySelectorAll('select,input').forEach(el=>el.oninput=()=>show(index));
+get('reset').onclick=()=>{for(const [key,v] of Object.entries({style:'mime',size:100,sea:'#178379',warm:'#e36548'}))get(key).value=v;show(index)};
+onkeydown=e=>{if(['INPUT','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)};show(0)
+</script></html>

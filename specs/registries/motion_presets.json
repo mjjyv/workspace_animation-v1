@@ -1,0 +1,106 @@
+{
+  "$schema": "stickman_explainer/motion_presets_v1",
+  "presets": {
+    "MOT:spring_snappy": {
+      "type": "spring",
+      "desc": "Độ cứng cao, nảy nhẹ 1 nhịp rồi dừng êm (dùng cho dán ảnh, bật chữ, chỉ tay)",
+      "config": {
+        "mass": 0.8,
+        "stiffness": 220,
+        "damping": 18,
+        "overshootClamping": false
+      },
+      "micro_tilt_deg": 2.5
+    },
+    "MOT:spring_heavy": {
+      "type": "spring",
+      "desc": "Có quán tính nặng, dừng chắc chắn (dùng khi người que kéo bảng biểu/mô hình lớn)",
+      "config": {
+        "mass": 1.8,
+        "stiffness": 140,
+        "damping": 22,
+        "overshootClamping": false
+      },
+      "micro_tilt_deg": 0
+    },
+    "MOT:camera_glide": {
+      "type": "cubic_bezier",
+      "desc": "Gia tốc chậm đầu – nhanh giữa – hãm cực êm cuối (dùng cho CAM:zoom_in, zoom_out, pan)",
+      "bezier": [0.22, 1, 0.36, 1],
+      "default_duration_ms": 800
+    },
+    "MOT:trim_path_smooth": {
+      "type": "cubic_bezier",
+      "desc": "Tốc độ vẽ nét bút dạ đều tay, hãm nhẹ ở điểm kết thúc vòng tròn/gạch chân",
+      "bezier": [0.4, 0, 0.2, 1],
+      "default_duration_ms": 650
+    },
+    "MOT:walk_ease": {
+      "type": "cubic_bezier",
+      "desc": "Chuyển động tịnh tiến mượt của nhân vật giữa hai điểm neo",
+      "bezier": [0.25, 0.1, 0.25, 1],
+      "speed_px_per_sec": 420
+    },
+    "MOT:clear_sweep": {
+      "type": "cubic_bezier",
+      "desc": "Quét nhanh vật thể ra ngoài khung hình kèm giảm độ mờ (opacity 1 -> 0)",
+      "bezier": [0.55, 0.055, 0.675, 0.19],
+      "default_duration_ms": 400,
+      "exit_offset_px": 300,
+      "fade_out": true
+    },
+    "MOT:fade_dim": {
+      "type": "cubic_bezier",
+      "desc": "Thu gọn và làm mờ đối tượng cũ (Auto-Dim) để nhường sự tập trung cho đối tượng mới",
+      "bezier": [0.4, 0, 0.2, 1],
+      "default_duration_ms": 350,
+      "target_opacity": 0.25,
+      "target_scale": 0.92
+    },
+    "MOT:spring_smooth": {
+      "type": "spring",
+      "desc": "Lò xo trượt mượt ít dao động (dùng cho pull_slide kéo video/bảng vào khung)",
+      "config": {
+        "mass": 1.0,
+        "stiffness": 180,
+        "damping": 20,
+        "overshootClamping": false
+      },
+      "micro_tilt_deg": 1.0
+    },
+    "MOT:micro_bounce": {
+      "type": "spring",
+      "desc": "Độ nảy vi mô sắc gọn khi chạm nút điều khiển",
+      "config": {
+        "mass": 0.6,
+        "stiffness": 260,
+        "damping": 16,
+        "overshootClamping": false
+      },
+      "micro_tilt_deg": 0
+    },
+    "MOT:instant_hold": {
+      "type": "cubic_bezier",
+      "desc": "Chốt dứt khoát tại khung hình mục tiêu (dùng cho pause_frame)",
+      "bezier": [0, 0, 1, 1],
+      "default_duration_ms": 100
+    },
+    "MOT:spring_overshoot": {
+      "type": "spring",
+      "desc": "Lò xo bật nảy rõ nhịp khi búng tay triệu hồi GIF",
+      "config": {
+        "mass": 0.7,
+        "stiffness": 240,
+        "damping": 14,
+        "overshootClamping": false
+      },
+      "micro_tilt_deg": 2.0
+    },
+    "MOT:ease_in_out": {
+      "type": "cubic_bezier",
+      "desc": "Gia tốc vào-ra êm ái cho động tác biểu cảm nhẹ như nhún vai",
+      "bezier": [0.42, 0, 0.58, 1],
+      "default_duration_ms": 500
+    }
+  }
+}

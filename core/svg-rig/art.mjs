@@ -15,10 +15,6 @@ const leaf=(x,y,s,a,c=T)=>group(x,y,path('M0 0Q-65 -47 -15 -120 Q44 -78 0 0Z',c,
 const cloud=(x,y,s=1)=>group(x,y,path('M-84 0Q-85 -28 -56 -29Q-49 -80 -6 -69Q19 -67 27 -39Q67 -50 70 -15Q88 -14 92 0Z',W,D,4),s);
 function book(x,y,w,h,c,angle=0){return group(x,y,rect(0,0,w,h,6,c)+rect(12,6,w-12,h-12,3,W,I,3)+line(25,h/2,w-15,h/2,D,2),1,angle)}
 export {I,T,R,P,W,L,B,G,D,rep,group,path,line,rect,el,dot,txt,dash,ground,star,steam,leaf,cloud,book};
-export const mix=(a,b,u)=>a+(b-a)*u;
+export {mix,smoothstep as smooth} from '../fallow/motion.ts';
 export const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
-export function smooth(a,b,t){
- const u=a===b?Number(t>=a):clamp((t-a)/(b-a));
- return u*u*(3-2*u);
-}
 export const fade=(opacity,art)=>opacity<=0?'':opacity>=1?art:`<g opacity="${opacity}">${art}</g>`;

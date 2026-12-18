@@ -1,6 +1,6 @@
 /**
- * Shared deterministic motion math & timecode utilities for all Remotion compositions.
- * Pure functions of `frame` — zero randomness or wall-clock dependencies.
+ * Shared deterministic motion math & timecode utilities for all Fallow pipelines.
+ * Pure functions of absolute time — zero randomness or wall-clock dependencies.
  */
 
 export const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
@@ -18,7 +18,7 @@ export const progressBetween = (
 };
 
 export const smoothstep = (edge0: number, edge1: number, x: number): number => {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
+  const t = edge0 === edge1 ? Number(x >= edge0) : clamp01((x - edge0) / (edge1 - edge0));
   return t * t * (3 - 2 * t);
 };
 
@@ -53,3 +53,8 @@ export const formatTimecode = (frame: number, fps: number): string => {
   const remFrames = frame % fps;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}:${String(remFrames).padStart(2, "0")}`;
 };
+
+export const mix=(a:number,b:number,u:number)=>a+(b-a)*u;
+export function envelope(t:number,start:number,peak:number,release:number,end:number){
+  return smoothstep(start,peak,t)*(1-smoothstep(release,end,t));
+}

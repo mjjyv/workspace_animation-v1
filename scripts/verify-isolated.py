@@ -34,7 +34,8 @@ def verify():
         (work / short).mkdir(parents=True)
         if (root / short / 'avant.mp4').exists():
             shutil.copy2(root / short / 'avant.mp4', work / short)
-        for command in ['pnpm run doctor', 'pnpm test', 'pnpm produce all 01-ep01-short',
+        for command in ['pnpm run doctor', 'pnpm test', 'pnpm run verify:poses',
+                        'pnpm produce all 01-ep01-short',
                         'pnpm run review', 'pnpm run test:baton', 'pnpm produce all 00-ep00-test',
                         'pnpm run motion:build', 'pnpm run director:build']:
             print(command, flush=True)

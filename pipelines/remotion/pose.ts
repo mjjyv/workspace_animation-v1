@@ -1,9 +1,11 @@
 import {walk as travel} from '../../core/fallow/locomotion.ts';
-import {acting,end,limb,rad} from './performance.ts';
-import {arm,canvasPage,center,hostScale,type Box,type Point} from './layout.ts';
-import {clamp,smoothstep as smooth,progressBetween as progress,easeInOutCubic} from '../../core/fallow/motion.ts';
+import {acting} from './performance.ts';
+import {arm,limb,rad,angleOf,footContacts,scriptedLegs,heldProp,dimensions,local,type Skeleton} from '../../core/fallow/skeleton.ts';
+import {blinkAt,expression,gazeToward,gazeLevel} from '../../core/fallow/expression.ts';
+import {canvasPage,center,hostScale,type Box,type Point} from './layout.ts';
+import {clamp,smoothstep as smooth,progressBetween as progress,easeInOutCubic,mix} from '../../core/fallow/motion.ts';
 import type {Timeline,Event} from './types.ts';
-export const mix=(a:number,b:number,p:number)=>a+(b-a)*p;
+export {mix};
 const between=(a:Point,b:Point,p:number)=>({x:mix(a.x,b.x,p),y:mix(a.y,b.y,p)});
 const cubic=(a:number,b:number,p:number)=>3*(1-p)**2*p*a+3*(1-p)*p*p*b+p**3;
 export function tween(t:Timeline,e:Event,f:number){
@@ -103,9 +105,8 @@ export function view(t:Timeline,f:number){
   const lastParent=acts.findLast(e=>e.parent)?.parent;
   const dir=pilot?1:((sitting&&focus?.box?center(focus.box).x:sitting&&lastParent?center(lastParent).x:lastParent?.x??960)<feet.x?-1:1);
   const walk=(step?.stride.swing??0)*dir*(pilot?.24:1);
-  const contacts=step?.stride.feet.map(p=>({x:(p.x-feet.x)*dir/scale,y:-p.lift}));
-  if(dir===-1)contacts?.reverse();
-
+  const origin={...feet,dir,scale};
+  const contacts=footContacts(step?.stride,origin);
   // Living Micro-Idle for interactive episodes (100% deterministic, zero foot slip, untouched for EP01).
   const activeAct=all.find(a=>f>=a.start-8&&f<=a.end+8);
   const prevAct=acts.findLast(a=>a.end<=f);
@@ -118,43 +119,39 @@ export function view(t:Timeline,f:number){
 
   const hip={x:p.weight,y:sitting?0:-157+p.bend+2.5*breath+7*nod-5*p.startle-(step?.stride.lift??0)*.14};
   const angle=(4+(p.lean+breath*1.5)*.36+walk*3)*rad;
-  const shoulder={x:hip.x+134*Math.sin(angle),y:hip.y-134*Math.cos(angle)};
+  const shoulder={x:hip.x+dimensions.torso*Math.sin(angle),y:hip.y-dimensions.torso*Math.cos(angle)};
   const head={x:shoulder.x+7+p.lean*.20-16*p.startle,y:shoulder.y-84+1.5*breath+6*nod-6*p.startle};
-  let blink=1;
-  for(let next=0,i=1;next<f+12;i++){
-    const z=Math.sin(i*27.53)*10007;
-    next+=Math.round(210+Math.max(-60,Math.min(60,26*Math.sqrt(-2*Math.log(Math.max(.0001,z-Math.floor(z))))*Math.cos(i*37.293))));
-    blink=Math.min(blink,clamp(Math.abs(f-next)/5,.08,1));
-  }
+  const blink=blinkAt(f/t.fps);
   // Eyeline leads the movement. Blend to the next target instead of flipping at ACT boundaries.
   let gaze={x:1050,y:475};
-  for(const a of all)if(a.box&&f>=a.start-26)gaze=between(gaze,center(a.box),smooth(a.start-26,a.start-12,f));
+  for(const a of all)if(a.box&&f>=a.start-26)gaze=gazeToward(gaze,center(a.box),f,a.start-26,a.start-12);
   const lastActEnd=acts.at(-1)?.end??0;
   const activeObj=layers.at(-1);
   if(!pilot&&activeObj?.box&&f-lastActEnd>30){
-    gaze=between(gaze,center(activeObj.box),smooth(lastActEnd+30,lastActEnd+55,f));
+    gaze=gazeToward(gaze,center(activeObj.box),f,lastActEnd+30,lastActEnd+55);
   }
-  const look=clamp((gaze.y-feet.y-head.y*scale)/350-.65*think-.35*p.startle,-1,1)*(1-audience);
+  const look=clamp(gazeLevel(gaze.y,feet.y,head.y*scale,think,p.startle,audience)+p.gazeBias,-1,1);
   let aim={x:0,y:0},reach=0;
   let upper=p.upper+walk*18+breath*1.5,lower=p.lower+walk*22-breath*1.2;
   if(focus?.box){
     const {start:s,end:z,box:b}=focus,mark=focus.name.endsWith('_highlight');
     const point=mark?pen(b,tween(t,focus,f),focus.name==='circle_highlight'):center(b);
-    aim={x:(point.x-feet.x)*dir/scale,y:(point.y-feet.y)/scale};
+    aim=local(point,origin);
     reach=mark?smooth(s-20,s,f)*(1-smooth(z-1,z+25,f)):smooth(s-9,s+13,f)*(1-smooth(z-3,z+22,f));
     const arc=clamp(Math.atan2(aim.y-shoulder.y,aim.x-shoulder.x)/rad,-38,48);
     upper+=arc*.6*reach;lower+=arc*reach;
   }
-  const front=limb(shoulder,upper,lower,82);
+  const front=limb(shoulder,upper,lower,dimensions.upper);
   // Interpolate joint angles into the hip contact, keeping both segments rigid.
-  const palm=arm(shoulder,{x:hip.x-16,y:hip.y-23},79,1);
-  const angleOf=(a:Point,b:Point)=>Math.atan2(b.y-a.y,b.x-a.x)/rad;
+  const palm=arm(shoulder,{x:hip.x-16,y:hip.y-23},dimensions.free,1);
   const back=limb(shoulder,mix(p.free-walk*22+2*breath,angleOf(shoulder,palm.elbow),p.onHip),
-    mix(p.wrist-walk*19-2*breath,angleOf(palm.elbow,palm.hand),p.onHip),79);
+    mix(p.wrist-walk*19-2*breath,angleOf(palm.elbow,palm.hand),p.onHip),dimensions.free);
   const a=clamp(Math.atan2(aim.y-front.hand.y,aim.x-front.hand.x)/rad,-73,73);
   const pointerAngle=mix(p.stick+3*Math.sin(f*.037)*idleMix,a,reach);
-  const tip=end(front.hand,pointerAngle,145),butt=end(front.hand,pointerAngle,-23);
-  return {zoom,cam,scale,feet,dir,hip,shoulder,head,walk,contacts,nod,think,blink,proud,sitting,
+  const {tip,butt}=heldProp(front.hand,pointerAngle*rad,dimensions.baton,23);
+  const skeleton:Skeleton={hip,shoulder,head,front,back,legs:scriptedLegs(f,hip,sitting,contacts)};
+  const face=expression({blink,look,think,audience,surprise:p.startle,smile:p.smile?clamp(proud*audience+p.smile,0,1):proud*audience});
+  return {skeleton,face,zoom,cam,scale,feet,dir,hip,shoulder,head,walk,contacts,nod,think,blink,proud,sitting,
     look,aim,reach,front,back,layers,marks,tip,butt,pointerAngle,angle:p.tilt+look*5+headBreath,
     audience,surprise:p.startle,alert:p.alert,celebrate:p.celebrate,sway:p.lean*.28+10*walk+3*breath,
     clear:sweep&&f<sweep.end?tween(t,sweep,f):0};

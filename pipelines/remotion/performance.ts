@@ -1,22 +1,15 @@
-import {clamp,smoothstep as smooth} from '../../core/fallow/motion.ts';
+import {samplePose,salute,wonder} from '../../core/fallow/actions.ts';
 import type {Timeline,Event} from './types.ts';
-import type {Point} from './layout.ts';
-
-export const rad=Math.PI/180;
-export function end(p:Point,a:number,r:number){
-  return {x:p.x+Math.cos(a*rad)*r,y:p.y+Math.sin(a*rad)*r};
-}
-export function limb(p:Point,upper:number,lower:number,length:number){
-  const elbow=end(p,upper,length);
-  return {elbow,hand:end(elbow,lower,length)};
-}
+import {clamp,envelope,mix} from '../../core/fallow/motion.ts';
+export {rad,end,limb} from '../../core/fallow/skeleton.ts';
 // Overlapping envelopes let a gesture settle while the next thought begins.
 // Each channel is evaluated at absolute time, including when rendering in reverse.
 export function acting(t:Timeline,f:number,acts:Event[]){
   let weight=0,bend=0,lean=0,tilt=0,upper=79,lower=8,stick=52,free=118,wrist=88;
   let think=0,proud=0,nod=0,attention=0,onHip=0,startle=0,alert=0,celebrate=0;
+  let smile=0,gazeBias=0;
   let focus:Event|undefined;
-  const wave=(a:number,b:number,c:number,d:number)=>smooth(a,b,f)*(1-smooth(c,d,f));
+  const wave=(a:number,b:number,c:number,d:number)=>envelope(f,a,b,c,d);
   const pilot=t.meta.staging==='birthday';
   for(const e of acts){
     const {start:s,end:z}=e;
@@ -127,6 +120,26 @@ export function acting(t:Timeline,f:number,acts:Event[]){
       tilt+=11*g;lean-=7*g;weight-=5*g;
       upper-=10*g;lower-=14*g;onHip+=.65*g;
     }
+    // The free hand performs the greeting so the front grip can keep the baton.
+    if(e.name==='salute'){
+      const g=salute(f/t.fps,s/t.fps,(s+30)/t.fps,(z-26)/t.fps,z/t.fps);
+      lean+=g.lean;tilt+=g.tilt;gazeBias+=g.look;smile+=g.smile;
+      free=mix(free,190+g.dx*.5,g.weight);
+      wrist=mix(wrist,245+g.dy*1.7,g.weight);
+    }
+    if(e.name==='wonder'){
+      const g=wonder(f/t.fps,s/t.fps,(s+22)/t.fps,(z-29)/t.fps,z/t.fps);
+      lean+=g.lean;tilt+=g.tilt;startle+=g.surprise;gazeBias-=.55*g.weight;
+    }
+    if(e.name==='bow'&&f>=s&&f<=z){
+      const u=clamp((f-s)/(z-s),0,1);
+      const q=samplePose(u,[[0,'rest'],[.4,'bow'],[.6,'bow'],[1,'rest']]);
+      const w=envelope(u,0,.4,.6,1);
+      lean+=q.lean;tilt+=q.tilt;bend+=42*q.crouch;attention+=q.audience;
+      smile+=q.smile;gazeBias+=q.look;startle+=q.surprise;
+      upper=mix(upper,q.upper,w);lower=mix(lower,q.lower,w);stick=mix(stick,q.stick,w);
+      free=mix(free,q.far,w);wrist=mix(wrist,q.fore,w);
+    }
     if(e.name==='wave_greet'){
       const w=wave(s-6,s+10,z-5,z+24);
       const wag=Math.sin((f-s)*.42)*w;
@@ -159,5 +172,5 @@ export function acting(t:Timeline,f:number,acts:Event[]){
     free+=(122-free)*invite;wrist+=(196-wrist)*invite;onHip*=1-invite;
   }
   return {weight,bend,lean,tilt,upper,lower,stick,free,wrist,think,proud,nod,
-    attention:clamp(attention,0,1),onHip:clamp(onHip,0,1),startle,alert,celebrate,focus};
+    attention:clamp(attention,0,1),onHip:clamp(onHip,0,1),startle,alert,celebrate,focus,smile,gazeBias};
 }

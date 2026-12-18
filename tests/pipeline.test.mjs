@@ -18,7 +18,7 @@ ${extra}
 **VO:** "Một câu"
 ${commands}`,{word_segments:[{word:'Một',start:.198,end:.47},{word:'câu.',start:.49,end:.86}]},regs);
 test('registries and local media',()=>{
- checkRegistry();assert.deepEqual([actions,presets,sfx].map(o=>Object.keys(o).length),[20,12,14]);
+ checkRegistry();assert.deepEqual([actions,presets,sfx].map(o=>Object.keys(o).length),[23,12,14]);
  for(const v of Object.values(sfx))assert.equal(read(fileFor(v.file)).slice(0,4),'RIFF');
  assert.throws(()=>fileFor('/assets/../package.json'));
 });
@@ -255,13 +255,17 @@ test('v2.2 overhaul: uniform DataTable, living micro-idle, dynamic sceneScale, p
   assert.ok(Math.abs(heroScale-0.80)<1e-6);
   assert.ok(sceneScale(ep,polaroid.start+40,1,true,polaroid.start+20,0,{px:0,py:0})<=0.70);
   // 4. Zero-occlusion perched sit (compact tucked knees/shoes, hero table sits at 0.85)
-  const hostSrc=read('pipelines/remotion/Host.tsx');
-  assert.match(hostSrc,/const y=v\.sitting\?22\+tap:contact\?\.y\?\?0/);
-  assert.match(hostSrc,/const kneeY=v\.sitting\?hip\.y-26\+k\*3:hip\.y\+77/);
-  const yMatch=/const y=v\.sitting\?(\d+)\+tap/.exec(hostSrc);
-  assert.ok(yMatch&&Number(yMatch[1])<=30,'perched sit y <= 30');
   const tblEvt=ep.events.find(e=>e.kind==='OBJ'&&e.name==='tbl_cosmic_speeds');
   const tblSit=ep.events.find(e=>e.name==='sit_on'&&e.target==='tbl_cosmic_speeds.top_edge');
+  for(let f=tblSit.end;f<tblSit.end+30;f++){
+    const {sitting,skeleton:{hip,legs}}=view(ep,f);
+    assert.ok(sitting);
+    for(const [i,{knee,foot,ankle}] of legs.entries()){
+      assert.equal(knee.y,hip.y-26+(i?3:-3));
+      assert.ok(foot.y>=19&&foot.y<=25);
+      assert.equal(ankle.y,foot.y-8);
+    }
+  }
   assert.ok(Math.abs(tblSit.root.x-(tblEvt.box.x+tblEvt.box.w*0.85))<1e-6);
   // 5. Per-channel micro-beat sync (anchored CAM & ACT do not block each other)
   const mb=compile(`---

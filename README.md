@@ -8,6 +8,8 @@ Bản dài “Nghịch lý ngày sinh” dựng theo 4 chương, 15 nhịp và 2
 
 ## Thư viện chuyển động và tập thử
 
+[Hướng dẫn Fallow Animation Engine](docs/fallow-engine.md) · Ba lệnh cử chỉ mới, dữ liệu khớp, quy tắc chuyển động và cách đối chiếu 17.220 khung hình.
+
 **[Xem 12 cảnh động](out/motion/12-scenes.mp4)** · [Xưởng chỉnh chuyển động](out/motion/index.html) · [Tải từng cảnh và hướng dẫn dựng](docs/chuyen-dong.md)
 
 ![12 cảnh động](out/motion/overview.png)

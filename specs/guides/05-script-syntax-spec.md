@@ -72,3 +72,6 @@ Trước khi đưa kịch bản vào bước biên dịch (Compilation), file k�
 3. **Density Limit:** Không quá **2 khối nội dung lớn** cùng hiển thị mà chưa có lệnh `[ACT:sweep_clear]` hoặc `[CAM:pan_to]`.
 4. **Zoom Reset:** Sau mỗi cụm `[CAM:zoom_in]` phải có lệnh `[CAM:zoom_out]` hoặc `[CAM:reset]` trước khi chuyển sang Scene mới.
 5. **Clean Comments:** Ghi chú giải thích cho con người (không phải lệnh cho máy) phải đặt trong ngoặc đơn in nghiêng `*(ghi chú)*` để Parser tự động bỏ qua.
+## Cử chỉ Fallow dùng độc lập
+
+Ba lệnh phản ứng `[ACT:salute]`, `[ACT:wonder]` và `[ACT:bow]` không nhận đích. Xem [thời lượng và kịch bản mẫu](../../docs/fallow-engine.md).

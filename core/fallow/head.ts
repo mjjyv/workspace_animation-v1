@@ -18,3 +18,7 @@ export function headArt(blink=1,look=0,_thought=0,variant:'mime'|'seal'|'paper'=
 `}
   </g>`;
 }
+
+export function faceArt(e:import('./expression.ts').Expression){
+  return headArt(e.blink,e.look,e.think,'mime',e.audience,e.surprise,e.smile);
+}

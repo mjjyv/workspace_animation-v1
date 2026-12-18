@@ -1,0 +1,18 @@
+{
+  "01-ep01-short": {
+    "frames": 780,
+    "hash": "57835bdc9f00a64bcb567913506ad1d5447061e92534d929313ea9b47748ba23"
+  },
+  "00-ep00-test": {
+    "frames": 6780,
+    "hash": "9ee0ea6e5da290fa22a798043731e13536cfa3dd84f3bd284c00d731b9e3f26b"
+  },
+  "motion": {
+    "frames": 4320,
+    "hash": "b17fe289d9ac6a2cc0ae64bafc9c4e222ccc6c113ddaa1cd4f69eb2858e78b13"
+  },
+  "director": {
+    "frames": 5340,
+    "hash": "f9f530d7f1e17188180daf46b40a9cf8eba16701b15b8fdea0d758b17a615b0e"
+  }
+}

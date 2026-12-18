@@ -1,6 +1,8 @@
 import {clamp} from '../../core/fallow/motion.ts';
 export type Box={x:number;y:number;w:number;h:number};
-export type Point={x:number;y:number};
+import type {Point} from '../../core/fallow/skeleton.ts';
+export type {Point} from '../../core/fallow/skeleton.ts';
+export {arm} from '../../core/fallow/skeleton.ts';
 export type ChartSeriesItem={id:string;label:string;value:number;highlight?:boolean;color?:string};
 export type ChartData={kind:string;title?:string;unit?:string;series:ChartSeriesItem[]};
 export const center=(b:Box)=>({x:b.x+b.w/2,y:b.y+b.h/2});
@@ -115,10 +117,4 @@ export function safeAnchor(target:Box,others:Box[],sit=false,preferred='left',ga
       !others.some(o=>overlaps(body,o)))return a;
   }
   throw Error('Không còn điểm neo an toàn, hãy dọn bảng hoặc đổi vị trí.');
-}
-// Solve the elbow on the circle intersection. A long reach uses a separate pointer.
-export function arm(a:Point,t:Point,length:number,side:number){
-  const dx=t.x-a.x,dy=t.y-a.y,d=Math.max(.001,Math.hypot(dx,dy));
-  const f=Math.min(d,2*length-.001),h=Math.sqrt(length*length-f*f/4);
-  return {hand:{x:a.x+dx*f/d,y:a.y+dy*f/d},elbow:{x:a.x+dx*f/(2*d)-side*dy*h/d,y:a.y+dy*f/(2*d)+side*dx*h/d}};
 }

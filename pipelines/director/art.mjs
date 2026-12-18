@@ -1,4 +1,6 @@
-import {I,T,R,W,L,B,rep,group,path,line,rect,el,dot,txt,star,mix,smooth,fade,clamp} from '../../core/svg-rig/art.mjs';
+import {samplePose} from '../../core/fallow/actions.ts';
+import {heldProp,dimensions} from '../../core/fallow/skeleton.ts';
+import {I,T,R,W,L,B,rep,group,path,line,rect,el,dot,txt,star,smooth,fade,clamp} from '../../core/svg-rig/art.mjs';
 import {actor,walk} from '../../core/svg-rig/rig.mjs';
 import {face} from '../../core/fallow/portrait.ts';
 import {story,current} from './timeline.mjs';
@@ -30,33 +32,13 @@ export function calendar(i,t,flip,question=false){
 }
 export const sky=(x,y,s=1)=>group(x,y,star(0,0,.68,T)+dot(22,-17,3,R)+star(31,7,.32,R),s);
 export const pointer=(v,s,dir,angle)=>{
- const [x,y]=v.hand,r=angle*Math.PI/180,dx=s*Math.cos(r)*dir,dy=s*Math.sin(r);
- const X=x+145*dx,Y=y+145*dy;
+ const [x,y]=v.hand;
+ const {tip:{x:X,y:Y},butt}=heldProp({x,y},angle*Math.PI/180,dimensions.baton,19,s,dir);
  return `<g data-tip="${[x,y,X,Y,s].join(' ')}">`+
- line(x-19*dx,y-19*dy,X,Y,W,12*s)+line(x-19*dx,y-19*dy,X,Y,I,6.5*s)+dot(X,Y,9*s,R,W,2.8*s)+v.grip+'</g>';
-};
-// upper arm, forearm, baton, lean, tilt, vertical gaze, surprise, audience, smile, far arm, forearm, dip
-const poses={
- rest:[98,43,34,0,0,0,0,0,0,125,73,0],
- scan:[77,-19,-12,6,-5,-.44,0,0,0,130,66,0],
- high:[47,-40,-31,8,-12,-.8,.3,0,0,131,80,0],
- low:[69,5,15,11,9,.67,0,0,0,140,82,.1],
- think:[104,2,26,0,10,.14,0,.82,0,135,48,0],
- shrug:[98,22,36,-3,-7,-.3,.24,1,0,166,226,0],
- yes:[72,-26,-4,4,4,0,0,.87,1,128,70,0],
- startle:[107,3,-29,-10,-14,-.85,1,.12,0,161,140,.24],
- point:[37,-24,-1,8,-3,-.12,.18,0,0,145,97,0],
- lowPoint:[44,-2,20,10,6,.5,0,0,0,138,87,0],
- taDa:[64,-36,-22,0,-7,-.2,.3,.83,1,162,213,0],
- bow:[85,16,19,9,15,.68,.12,.8,.8,125,74,.15],
- watch:[96,29,28,0,-10,-.7,.2,0,0,123,67,0]
+ line(butt.x,butt.y,X,Y,W,12*s)+line(butt.x,butt.y,X,Y,I,6.5*s)+dot(X,Y,9*s,R,W,2.8*s)+v.grip+'</g>';
 };
 export function host(t,x,keys,{y=558,s=.9,dir=1,route,blinks=[],floor=true}={}){
- let j=keys.findLastIndex(k=>k[0]<=t);
- j=Math.max(0,j);
- const [a,from]=keys[j],[b,to]=keys[j+1]??keys[j];
- const cfg=poses[from].map((n,i)=>mix(n,poses[to][i],rise(t,a-(i===5?.065:0),Math.max(.001,b-a))));
- const [upper,lower,stick,lean,tilt,look,surprise,audience,smile,far,fore,crouch]=cfg;
+ const {upper,lower,stick,lean,tilt,look,surprise,audience,smile,far,fore,crouch}=samplePose(t,keys);
  const step=route?walk(t,...route,s):{x},swing=step.stride?.swing??0;
  const v=actor(t,{...step,y,s,dir,arm:[upper+15*swing,lower+11*swing],farArm:[far-24*swing,fore-27*swing],lean,tilt,look,surprise,audience,smile,blinks,crouch});
  return (floor?el(step.x,y+4,102*s,9*s,'#ceded9','none'):'')+v.svg+pointer(v,s,dir,stick+5*swing);

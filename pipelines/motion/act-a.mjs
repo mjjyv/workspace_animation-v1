@@ -1,3 +1,5 @@
+import {salute,wonder as wonderAt} from '../../core/fallow/actions.ts';
+import {heldProp} from '../../core/fallow/skeleton.ts';
 import {I,T,R,W,L,B,G,D,rep,group,path,line,rect,el,dot,txt,dash,ground,star,cloud,mix,smooth,fade,book} from "../../core/svg-rig/art.mjs";
 import {actor,walk,keyline} from "../../core/svg-rig/rig.mjs";
 // Four continuous six-second shots. Every moving prop is tied to scene time or a hand anchor.
@@ -37,7 +39,7 @@ function desk(t,entry=0){
   // The character arrives, settles into the cushion, catches an idea, then writes.
   const step=walk(t,.08,1.78,116+entry,335,.95);
   const seat=smooth(1.78,2.32,t);
-  const wonder=smooth(2.28,2.65,t)*(1-smooth(3.05,3.54,t));
+  const ideaPose=wonderAt(t,2.28,2.65,3.05,3.54),wonder=ideaPose.weight;
   const draw=smooth(3.65,5.02,t);
   const lift=smooth(3.35,3.51,t)-smooth(3.51,3.65,t)+smooth(5.02,5.40,t);
   const done=smooth(5.03,5.50,t);
@@ -47,9 +49,9 @@ function desk(t,entry=0){
   const pencilAngle=-51*(1-smooth(contact,3.63,t)),theta=pencilAngle*Math.PI/180;
   const grip=[nx-20*Math.cos(theta)+26*Math.sin(theta)-15*done,ny-26*Math.cos(theta)-20*Math.sin(theta)-24*lift];
   const v=actor(t,{blinks:[1.76, 3.09],...step,y:574,s:.95,sit:seat,
-    lean:6*smooth(1.66,1.90,t)-7*wonder+11*smooth(3.59,4.42,t)-13*done,
-    tilt:4*seat-18*wonder+6*smooth(3.05,3.52,t)-14*done,
-    look:.55*seat-1.43*wonder-.67*done,smile:done,surprise:wonder*.63,
+    lean:6*smooth(1.66,1.90,t)+ideaPose.lean+11*smooth(3.59,4.42,t)-13*done,
+    tilt:4*seat+ideaPose.tilt+6*smooth(3.05,3.52,t)-14*done,
+    look:.55*seat-1.43*wonder-.67*done,smile:done,surprise:ideaPose.surprise,
     audience:smooth(5.21,5.58,t)*.7,
     farArm:[121-28*step.stride.swing+13*seat,88-31*step.stride.swing-27*seat],hand:grip,reach:smooth(2.95,contact,t)});
   const palm=t<contact?grip:v.hand;
@@ -111,7 +113,8 @@ function data(t,entry=0){
     hand:[745-18*high,361-105*high+21*Math.sin(a)],reach:aim});
   const [x,y]=v.hand;
   const angle=mix(.97,Math.atan2(target[1]-y,x-target[0]),aim);
-  const tip=[x-95*Math.cos(angle),y+95*Math.sin(angle)];
+  const point=heldProp({x,y},angle,95,0,1,-1).tip;
+  const tip=[point.x,point.y];
   const points=Array.from({length:75},(_,i)=>[330+55*Math.cos(i*a/74),182+30*Math.sin(i*a/74)]);
   const chart=rep(4,i=>{
     const x=131+i*150;
@@ -131,13 +134,12 @@ function train(t,entry=0){
   // Horizontal tracking move. Wheels rotate by world distance, props recede with the platform.
   const camera=244*smooth(1.51,4.53,t);
   const step=walk(t,.04,4.42,161+entry,962,.72);
-  const salute=smooth(3.74,4.32,t)*(1-smooth(5.46,5.94,t));
-  const arc=(t-4.32)*tau*1.46;
+  const greeting=salute(t,3.74,4.32,5.46,5.94);
   const x=step.x-camera;
   const stride={...step.stride,feet:step.stride.feet.map(p=>({...p,x:p.x-camera}))};
-  const v=actor(t,{blinks:[1.81, 3.71],x,stride,y:574,s:.72,dir:1,lean:2*salute,
-    tilt:-8*salute,look:-.65*salute,smile:salute,
-    hand:[x+105+18*Math.sin(arc),308-10*Math.cos(arc)],reach:salute});
+  const v=actor(t,{blinks:[1.81, 3.71],x,stride,y:574,s:.72,dir:1,lean:greeting.lean,
+    tilt:greeting.tilt,look:greeting.look,smile:greeting.smile,
+    hand:[x+105+greeting.dx,308+greeting.dy],reach:greeting.weight});
   const rails=rep(8,i=>line(80+i*197-camera,464,80+i*197-camera,524,G,8))+
     line(0,507,1200,507,I,7)+line(0,520,1200,520,D,4);
   const carX=-670+334*t+10*t*t;

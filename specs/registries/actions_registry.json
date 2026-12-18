@@ -251,6 +251,45 @@
       "default_sfx": "SFX:bubble_pop_warm",
       "duration_ms": 600,
       "post_state": "IDLE:arms_crossed"
+    },
+    "ACT:salute": {
+      "category": "reaction",
+      "desc": "Vẫy chào bằng tay tự do, giữ gậy ở tay trước",
+      "rive_state": "state_salute",
+      "rive_trigger": "trig_salute",
+      "ik_target": null,
+      "requires_ik": false,
+      "anchor_rule": "keep_current_pos",
+      "motion_preset": "MOT:spring_smooth",
+      "default_sfx": null,
+      "duration_ms": 2200,
+      "post_state": "IDLE:neutral"
+    },
+    "ACT:wonder": {
+      "category": "reaction",
+      "desc": "Nghiêng đầu khi nảy ra ý tưởng",
+      "rive_state": "state_wonder",
+      "rive_trigger": "trig_wonder",
+      "ik_target": null,
+      "requires_ik": false,
+      "anchor_rule": "keep_current_pos",
+      "motion_preset": "MOT:spring_smooth",
+      "default_sfx": null,
+      "duration_ms": 1250,
+      "post_state": "IDLE:neutral"
+    },
+    "ACT:bow": {
+      "category": "reaction",
+      "desc": "Cúi chào khán giả rồi trở về tư thế ban đầu",
+      "rive_state": "state_bow",
+      "rive_trigger": "trig_bow",
+      "ik_target": null,
+      "requires_ik": false,
+      "anchor_rule": "keep_current_pos",
+      "motion_preset": "MOT:spring_smooth",
+      "default_sfx": null,
+      "duration_ms": 1400,
+      "post_state": "IDLE:neutral"
     }
   }
 }

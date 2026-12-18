@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "00-ep00-test",
+  "title": "System Showcase: Từ Ảnh Tĩnh Đến Mô Phỏng Hố Đen",
+  "pipeline": "remotion",
+  "status": "TECH_PASS",
+  "audioRights": {
+    "status": "UNVERIFIED",
+    "source": "/episodes/00-ep00-test/audio/vo_showcase_master.wav",
+    "notes": "Bản thu kỹ thuật phục vụ benchmark v2.2; cần xác nhận bản quyền trước khi phát hành công khai."
+  },
+  "createdAt": "2026-12-18",
+  "outputDir": "out/episodes/00-ep00-test",
+  "cacheDir": ".cache/remotion/00-ep00-test",
+  "script": "episodes/00-ep00-test/episode_script.md",
+  "timestamps": "episodes/00-ep00-test/word_timestamps.json",
+  "regions": "episodes/00-ep00-test/regions.json",
+  "publicDir": "public/episodes/00-ep00-test"
+}

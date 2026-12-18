@@ -52,23 +52,47 @@ export function textAreas(obj,b,text=obj.source){
   return [b];
 }
 
+const SEVERITY_RANK={INFO:0,WARN:1,ERROR:2};
+
+export function hostCollision(box,v){
+  const origin={...v.feet,dir:v.dir,scale:v.scale};
+  const [head,shoulder,hip]=[v.head,v.shoulder,v.hip].map(p=>world(p,origin));
+  const r=75*v.scale,p=32*v.scale;
+  const skull={x:head.x-r,y:head.y-r,w:2*r,h:2*r};
+  const torso={x:Math.min(shoulder.x,hip.x)-p,y:Math.min(shoulder.y,hip.y)-p,
+    w:Math.abs(shoulder.x-hip.x)+2*p,h:Math.abs(shoulder.y-hip.y)+2*p};
+  return overlaps(box,skull,0)||overlaps(box,torso,0);
+}
+
 export function inspect(t){
   if(t.meta.staging==='birthday')return {checkedFrames:0,skipped:'Cảnh birthday dùng hình học riêng',warnings:[]};
   const warnings=[],last=new Map();
   const areas=new Map();
+  const camMoves=t.events.filter(e=>e.kind==='CAM');
+  const sitJumps=t.events.filter(e=>e.kind==='ACT'&&e.name==='sit_on');
   for(const e of t.events.filter(e=>e.kind==='OBJ')){
     const obj=t.objects[e.name];
     if(['kinetic_text','react_table','chart'].includes(obj.type))areas.set(e,textAreas(obj,e.box,e.text));
   }
-  function warn(code,id,f){
+  function warn(code,id,f,severity,reason){
     const key=code+'/'+id,prev=last.get(key);
-    if(prev?.end===f-1){prev.end=f;return;}
-    const item={code,id,start:f,end:f};
+    if(prev?.end===f-1){
+      prev.end=f;
+      if(SEVERITY_RANK[severity]>SEVERITY_RANK[prev.severity]){
+        prev.severity=severity;
+        prev.reason=reason;
+      }
+      return;
+    }
+    const item={code,id,start:f,end:f,severity,reason};
     last.set(key,item);warnings.push(item);
   }
   for(let f=0;f<t.totalFrames;f++){
     const v=view(t,f);
     if(v.clear>0)continue;
+    const activeCam=camMoves.find(e=>e.start<=f&&f<e.end);
+    const camMoving=Boolean(activeCam);
+    const sitJumping=sitJumps.some(e=>e.start<=f&&f<e.end);
     let area=0;
     for(const e of v.layers){
       const b=e.box;
@@ -79,14 +103,29 @@ export function inspect(t){
       const type=t.objects[e.name].type;
       if(!['kinetic_text','chart','react_table'].includes(type))continue;
       const rects=areas.get(e);
-      const issues=new Set(rects.flatMap(area=>risks(area,v)));
+      const issues=new Set(rects.flatMap(rect=>risks(rect,v)));
       if(rects.length>1&&rects.some(a=>a.x+a.w<=v.cam.x-960/v.zoom||a.x>=v.cam.x+960/v.zoom||
         a.y+a.h<=v.cam.y-540/v.zoom||a.y>=v.cam.y+540/v.zoom))issues.add('crop');
       if(v.layers.some(layer=>layer.behind))issues.delete('host');
-      for(const code of issues)warn(code,e.name,f);
-      if(type==='kinetic_text'&&b.w*1.38*v.zoom/[...e.text].length<32)warn('small',e.name,f);
+      for(const code of issues){
+        if(code==='crop'){
+          warn(code,e.name,f,camMoving?'INFO':'ERROR',camMoving?'camera_transition':'held_crop');
+        } else if(code==='host'){
+          if(camMoving)warn(code,e.name,f,'INFO','camera_transition');
+          else if(sitJumping)warn(code,e.name,f,'INFO','sit_jump_transition');
+          else {
+            const directHit=rects.some(rect=>hostCollision(rect,v));
+            warn(code,e.name,f,directHit?'ERROR':'WARN',directHit?'held_host_overlap':'tight_host_margin');
+          }
+        }
+      }
+      if(type==='kinetic_text'&&b.w*1.38*v.zoom/[...e.text].length<32)warn('small',e.name,f,'ERROR','small_text');
     }
-    if(area+(224*450)*(v.scale*v.zoom)**2>.6*1920*1080)warn('space','canvas',f);
+    if(area+(224*450)*(v.scale*v.zoom)**2>.6*1920*1080){
+      const zoomIntent=v.zoom>=1.25||(activeCam?.name==='zoom_in'&&(activeCam.zoom??1)>=1.25)||(camMoving&&v.zoom>1.01);
+      const closeZoom=v.zoom>=2||(activeCam?.name==='zoom_in'&&(activeCam.zoom??1)>=2);
+      warn('space','canvas',f,zoomIntent?'INFO':'ERROR',closeZoom?'intentional_close_zoom':zoomIntent?'intentional_zoom':'low_whitespace');
+    }
   }
   return {checkedFrames:t.totalFrames,warnings};
 }

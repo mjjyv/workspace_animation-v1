@@ -292,3 +292,48 @@ voiceover_file: /episodes/01-ep01-short/vo.wav
   assert.match(mediaSrc,/SemanticZoomOverlay/);
   assert.match(idxSrc,/zoom=\{v\.zoom\}/);
 });
+test('QA glyph check passes all 3 episodes and rejects unsupported glyphs with line/column report',async()=>{
+  const {execFileSync,spawnSync}=await import('node:child_process');
+  for(const id of ['00-ep00-test','01-ep01-short','02-ep01-long']){
+    const rep=JSON.parse(execFileSync('python3',['core/qa/check-glyphs.py','--episode',id,'--json'],{encoding:'utf8'}));
+    assert.equal(rep.status,'PASS',id);
+    assert.equal(rep.missing_count,0);
+    assert.ok(rep.checked_chars>500);
+  }
+  const neg=spawnSync('python3',['core/qa/check-glyphs.py','--text','Xin chào 🚀 漢字','--json'],{encoding:'utf8'});
+  assert.equal(neg.status,1);
+  const bad=JSON.parse(neg.stdout);
+  assert.equal(bad.status,'FAIL');
+  assert.equal(bad.missing_count,3);
+  assert.equal(bad.missing[0].codepoint,'U+1F680');
+  assert.equal(bad.missing[0].line,1);
+});
+test('QA frame-edge check passes clean 24px margin and flags ink clipping into the margin',async()=>{
+  const {execFileSync,spawnSync}=await import('node:child_process');
+  const {mkdtempSync,rmSync}=await import('node:fs');
+  const {join}=await import('node:path');
+  const {tmpdir}=await import('node:os');
+  const tmp=mkdtempSync(join(tmpdir(),'edge-qa-'));
+  try{
+    const clean=join(tmp,'clean.png'),clipped=join(tmp,'clipped.png');
+    execFileSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=color=0xf8f9fa:s=320x180:d=1',
+      '-vf','drawbox=x=60:y=50:w=200:h=80:color=0x213242:t=fill','-frames:v','1',clean]);
+    execFileSync('ffmpeg',['-v','error','-y','-f','lavfi','-i','color=color=0xf8f9fa:s=320x180:d=1',
+      '-vf','drawbox=x=4:y=50:w=16:h=80:color=0x213242:t=fill','-frames:v','1',clipped]);
+    const ok=JSON.parse(execFileSync('python3',['core/qa/check-frame-edges.py','--input',clean,'--json'],{encoding:'utf8'}));
+    assert.equal(ok.status,'PASS');
+    const bad=spawnSync('python3',['core/qa/check-frame-edges.py','--input',clipped,'--json'],{encoding:'utf8'});
+    assert.equal(bad.status,1);
+    const badRep=JSON.parse(bad.stdout);
+    assert.equal(badRep.status,'FAIL');
+    assert.equal(badRep.frames[0].violations[0].edge,'left');
+  }finally{rmSync(tmp,{recursive:true,force:true});}
+});
+test('script-audit classifies 00-ep00-test transitions and intentional zooms separately from held errors',async()=>{
+  const {inspect}=await import('../scripts/script-audit.mjs');
+  const rep=inspect(loadEpisode('00-ep00-test'));
+  assert.equal(rep.warnings.filter(w=>w.severity==='ERROR').length,0);
+  assert.ok(rep.warnings.some(w=>w.severity==='INFO'&&w.reason==='intentional_close_zoom'));
+  assert.ok(rep.warnings.some(w=>w.severity==='INFO'&&w.reason==='camera_transition'));
+  assert.ok(rep.warnings.some(w=>w.severity==='WARN'&&w.reason==='tight_host_margin'));
+});

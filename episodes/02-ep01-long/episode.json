@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "02-ep01-long",
+  "title": "Nghịch lý ngày sinh",
+  "pipeline": "director",
+  "status": "TECH_PASS",
+  "audioRights": {
+    "status": "UNVERIFIED",
+    "source": "episodes/02-ep01-long/vo.wav",
+    "notes": "Giọng đọc v0 thử nghiệm nội bộ; chưa chốt hồ sơ bản quyền phát hành công khai."
+  },
+  "createdAt": "2026-12-18",
+  "outputDir": "out/episodes/02-ep01-long",
+  "cacheDir": ".cache/director/02-ep01-long",
+  "story": "episodes/02-ep01-long/story.json",
+  "words": "episodes/02-ep01-long/words.json",
+  "vo": "episodes/02-ep01-long/vo.wav"
+}

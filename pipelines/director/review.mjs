@@ -4,9 +4,18 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {headArt} from '../../core/fallow/head.ts';
 
+const args = process.argv.slice(2);
+let episode = '02-ep01-long';
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--episode' && args[i + 1]) episode = args[++i];
+  else if (args[i].startsWith('--episode=')) episode = args[i].slice('--episode='.length);
+  else if (!args[i].startsWith('-')) episode = args[i];
+  else throw new Error('Tham số không hợp lệ: ' + args[i]);
+}
+
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
-const story = json('episodes/02-ep01-long/story.json');
-const out = 'out/episodes/02-ep01-long';
+const story = json(`episodes/${episode}/story.json`);
+const out = `out/episodes/${episode}`;
 mkdirSync(out, {recursive:true});
 for (const rows of [story.chapters,story.shots]) {
   if (!rows?.length || rows[0].at !== 0 ||
@@ -14,9 +23,11 @@ for (const rows of [story.chapters,story.shots]) {
     throw new Error('Các mốc cảnh và chương phải bắt đầu ở 0 và tăng dần trong thời lượng phim.');
   }
 }
-// The first two lines are identical. The short version cuts straight to the answer.
-const answerAt = path => json(path).find(w => w.text === 'Đáp').start_s;
-story.sync = {short:answerAt('episodes/01-ep01-short/word_timestamps.json'),long:answerAt('episodes/02-ep01-long/words.json')};
+if (episode === '02-ep01-long') {
+  // The first two lines are identical. The short version cuts straight to the answer.
+  const answerAt = path => json(path).find(w => w.text === 'Đáp').start_s;
+  story.sync = {short:answerAt('episodes/01-ep01-short/word_timestamps.json'),long:answerAt('episodes/02-ep01-long/words.json')};
+}
 const master = out+'/fallow.mp4';
 if (existsSync(master)) {
   const temp = mkdtempSync(join(tmpdir(),'fallow-review-'));

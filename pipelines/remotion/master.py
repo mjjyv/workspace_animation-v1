@@ -1,8 +1,11 @@
 """Two-pass loudness, sample-based Foley and staged MP4 QA. Run through produce.mjs."""
 import hashlib, json, math, re, subprocess as sp, sys
 from pathlib import Path
-directory,picture,mode=sys.argv[1:]
+directory,picture,mode=sys.argv[1:4]
+cache_dir=sys.argv[4] if len(sys.argv)>4 else directory
 out=Path(directory)
+work=Path(cache_dir)
+work.mkdir(parents=True,exist_ok=True)
 t=json.loads((out/'props.json').read_text())['timeline']
 meta=t['meta']
 frames=t['totalFrames']
@@ -24,7 +27,7 @@ def normalize(src,dst):
         opts+=':'+key+'='+v[k]
     run(*audio(src),'-af',opts+':linear=true','-ar',48000,'-ac',2,'-c:a','pcm_s24le',dst)
 def mix():
-    vo=out/'vo_normalized.wav'
+    vo=work/'vo_normalized.wav'
     normalize('public'+meta['voiceover_file'],vo)
     args=audio(vo)
     labels=['[voice]']
@@ -53,9 +56,9 @@ def mix():
         filters.append(chain+f',adelay={c["sample"]}S:all=1'+tag)
         labels.append(tag);idx+=1
     filters.append(''.join(labels)+f'amix=inputs={len(labels)}:duration=first:normalize=0,atrim=end_sample={samples}[sum]')
-    premix=out/'premix.wav'
+    premix=work/'premix.wav'
     run(*args,'-filter_complex',';'.join(filters),'-map','[sum]','-ar',48000,'-ac',2,'-c:a','pcm_f32le',premix)
-    normalize(premix,out/'mix.wav')
+    normalize(premix,work/'mix.wav')
 def qa(mp4):
     report=out/(prefix+'.qa.json')
     sp.run(['bash','core/qa/qa-check-video.sh','--input',str(mp4),'--expected-frames',str(frames),'--expected-res',res,'--expected-fps',str(rate),'--max-tp','-1.5','--out',str(report)],check=True)
@@ -84,6 +87,6 @@ else:
     # Chromium previews can carry full-range YUV. Convert the levels as well as
     # the range flag. Keep the reviewed ProRes mastering command unchanged.
     levels=['-vf','scale=in_range=auto:out_range=tv,format=yuv420p','-color_range','tv'] if preview else []
-    run('-i',picture,'-i',out/'mix.wav',*levels,'-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads',3,'-crf',16,'-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar',48000,'-ac',2,'-movflags','+faststart',tmp)
+    run('-i',picture,'-i',work/'mix.wav',*levels,'-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads',3,'-crf',16,'-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar',48000,'-ac',2,'-movflags','+faststart',tmp)
     qa(tmp)
     tmp.replace(out/(prefix+'.mp4'))

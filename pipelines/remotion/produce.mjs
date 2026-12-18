@@ -31,11 +31,15 @@ function main(){
  if(stage==='doctor')return doctor();
  if(!['all','validate','compile','studio','still','preview','render','master','qa'].includes(stage))throw Error('Sai stage');
  const t=loadEpisode(id);
+ run('python3',['core/qa/check-glyphs.py','--episode',id]);
  const audio=probe(fileFor(t.meta.voiceover_file)),audioSeconds=Number(audio.format.duration);
  if(!audio.streams.some(s=>s.codec_type==='audio'&&s.sample_rate==='48000')||!Number.isFinite(audioSeconds)||audioSeconds<t.lines.at(-1).end/t.fps-.02||audioSeconds>t.totalFrames/t.fps+.01)throw Error('Cần WAV 48 kHz khớp độ dài tập và timestamps');
  const dir='out/episodes/'+id;
+ const cache='.cache/remotion/'+id;
  fs.mkdirSync(dir,{recursive:true});
- const save=(name,data)=>{const p=dir+'/'+name+'.json';fs.writeFileSync(p+'.tmp',JSON.stringify(data,null,2));fs.renameSync(p+'.tmp',p);return p};
+ fs.mkdirSync(cache,{recursive:true});
+ const saveAt=(base,name,data)=>{const p=base+'/'+name+'.json';fs.writeFileSync(p+'.tmp',JSON.stringify(data,null,2));fs.renameSync(p+'.tmp',p);return p};
+ const save=(name,data)=>saveAt(dir,name,data);
  const lock=dir+'/.busy';
  fs.mkdirSync(lock);
  try{
@@ -49,24 +53,24 @@ function main(){
  if(stage==='still'){
    const n=Number(frameArg??166);
    if(!Number.isInteger(n)||n<0||n>=t.totalFrames)throw Error('Frame ngoài tập');
-   return remotion('still',['Whiteboard',dir+'/frame-'+n+'.png','--frame='+n]);
+   return remotion('still',['Whiteboard',cache+'/frame-'+n+'.png','--frame='+n]);
  }
- const mov=dir+'/picture.mov',master=dir+'/episode_final.mp4';
+ const mov=cache+'/picture.mov',picMeta=cache+'/picture.json',master=dir+'/episode_final.mp4';
  if(['render','all','preview'].includes(stage)){
    const preview=stage==='preview';
    run('node_modules/.bin/tsc',['--noEmit']);
-   const temp=dir+(preview?'/preview.tmp.mp4':'/picture.tmp.mov');
+   const temp=cache+(preview?'/preview.tmp.mp4':'/picture.tmp.mov');
    remotion('render',['Whiteboard',temp,'--muted','--concurrency=3','--overwrite',...(preview?['--scale=0.5','--codec=h264','--crf=17']:['--image-format=png','--codec=prores','--prores-profile=standard'])]);
    const stream=probe(temp).streams[0];
    if(Number(stream.nb_frames)!==t.totalFrames||stream.width!==(preview?960:t.width)||stream.height!==(preview?540:t.height)||stream.r_frame_rate!=='60/1')throw Error('Sai picture');
-   if(preview)return run('python3',['pipelines/remotion/master.py',dir,temp,'preview']);
-   fs.renameSync(temp,mov);save('picture',{key,frames:t.totalFrames});
+   if(preview)return run('python3',['pipelines/remotion/master.py',dir,temp,'preview',cache]);
+   fs.renameSync(temp,mov);saveAt(cache,'picture',{key,frames:t.totalFrames});
  }
  if(['all','master'].includes(stage)){
-   if(!fs.existsSync(mov)||json(dir+'/picture.json').key!==key)throw Error('Hình cũ hoặc thiếu, chạy render');
-   run('python3',['pipelines/remotion/master.py',dir,mov,'final']);
+   if(!fs.existsSync(mov)||!fs.existsSync(picMeta)||json(picMeta).key!==key)throw Error('Hình cũ hoặc thiếu, chạy render');
+   run('python3',['pipelines/remotion/master.py',dir,mov,'final',cache]);
  }
- if(stage==='qa')run('python3',['pipelines/remotion/master.py',dir,master,'qa']);
+ if(stage==='qa')run('python3',['pipelines/remotion/master.py',dir,master,'qa',cache]);
  }finally{fs.rmdirSync(lock)}
 }
 try{main()}catch(e){console.error(e.message);process.exitCode=1}

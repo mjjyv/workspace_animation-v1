@@ -67,11 +67,21 @@ if (existsSync(epDir) || existsSync(pubDir) || existsSync(join(root, 'out', 'epi
 }
 
 const manifest = {
+  schemaVersion: 1,
   id: episodeId,
   title: episodeTitle,
   pipeline,
+  status: 'DRAFT',
+  audioRights: {
+    status: input.voice ? 'UNVERIFIED' : 'PENDING',
+    source: pipeline === 'remotion' ? `/episodes/${episodeId}/vo.wav` : `episodes/${episodeId}/vo.wav`,
+    notes: input.voice
+      ? 'Đã nạp bản thu đầu vào; cần xác nhận bản quyền trước khi duyệt phát hành.'
+      : 'Chưa có tệp giọng đọc WAV 48 kHz.',
+  },
   createdAt: new Date().toISOString().slice(0, 10),
   outputDir: `out/episodes/${episodeId}`,
+  cacheDir: `.cache/${pipeline}/${episodeId}`,
   ...(pipeline === 'remotion'
     ? {
         script: `episodes/${episodeId}/episode_script.md`,
@@ -83,7 +93,6 @@ const manifest = {
         story: `episodes/${episodeId}/story.json`,
         words: `episodes/${episodeId}/words.json`,
         vo: `episodes/${episodeId}/vo.wav`,
-        cacheDir: `.cache/director/${episodeId}`,
       }),
 };
 

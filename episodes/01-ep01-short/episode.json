@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "01-ep01-short",
+  "title": "Nghịch lý ngày sinh",
+  "pipeline": "remotion",
+  "staging": "birthday",
+  "status": "TECH_PASS",
+  "audioRights": {
+    "status": "UNVERIFIED",
+    "source": "/episodes/01-ep01-short/vo.wav",
+    "notes": "Giọng đọc v0 thử nghiệm nội bộ; chưa chốt hồ sơ bản quyền phát hành công khai."
+  },
+  "createdAt": "2026-12-18",
+  "outputDir": "out/episodes/01-ep01-short",
+  "cacheDir": ".cache/remotion/01-ep01-short",
+  "script": "episodes/01-ep01-short/episode_script.md",
+  "timestamps": "episodes/01-ep01-short/word_timestamps.json",
+  "regions": "episodes/01-ep01-short/regions.json",
+  "publicDir": "public/episodes/01-ep01-short"
+}

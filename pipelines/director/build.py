@@ -55,6 +55,7 @@ def main():
             last=max(w['start_s']+w['dur_s'] for w in json.loads((source/'words.json').read_text()))
             if voice.getframerate()!=48000 or not round(last*48000)<=n<=frames*800:
                 raise ValueError('Voice length or sample rate')
+    run('python3','core/qa/check-glyphs.py','--episode',episode)
     if args.validate_only:
         if not custom:run('node','--input-type=module','-e',"import {story,validate} from './pipelines/director/timeline.mjs';import {renderFrame} from './pipelines/director/frames.mjs'; for(const s of story.shots)renderFrame(Math.round(s.at*60))")
         return

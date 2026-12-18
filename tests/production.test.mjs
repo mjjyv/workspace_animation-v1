@@ -10,7 +10,7 @@ import {room} from '../episodes/02-ep01-long/scenes/opening.mjs';
 function fixture(t) {
   const dir=mkdtempSync(join(tmpdir(),'media v2-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
-  for(const name of ['scripts/episode-new.mjs','pipelines/remotion','core/fallow','specs/registries',
+  for(const name of ['scripts','pipelines/remotion','core/fallow','specs/registries',
       'public/assets','public/fonts','pnpm-lock.yaml','episodes/01-ep01-short','public/episodes/01-ep01-short']){
     cpSync(name,join(dir,name),{recursive:true});
   }
@@ -47,4 +47,41 @@ test('A scene edit invalidates its ProRes key without touching the reviewed epis
   const before=key();
   appendFileSync(join(dir,'episodes/01-ep01-short/scenes/Birthday.tsx'),'\\n// test');
   assert.notEqual(key(),before);
+});
+
+test('Automated CLI validates before delivery, never overwrites and leaves reviewed inputs untouched',t=>{
+  const {dir,run}=fixture(t);
+  symlinkSync(new URL('../node_modules',import.meta.url),join(dir,'node_modules'),'dir');
+  const args=['scripts/episode-new.mjs','Đồng hồ','--voice=public/episodes/01-ep01-short/vo.wav',
+    '--words=episodes/01-ep01-short/word_timestamps.json'];
+  const source=join(dir,'episodes/01-ep01-short/episode_script.md');
+  const before=readFileSync(source);
+  assert.match(run(...args,'--dry-run'),/02-dong-ho/);
+  assert.equal(existsSync(join(dir,'episodes/02-dong-ho')),false);
+  assert.equal(existsSync(join(dir,'public/episodes/02-dong-ho')),false);
+  run(...args);
+  const script=join(dir,'episodes/02-dong-ho/episode_script.md');
+  const draft=readFileSync(script);
+  const report=JSON.parse(run('scripts/script-check.mjs','02-dong-ho','--json'));
+  assert.equal(report.checkedFrames,753);
+  assert.match(run('pipelines/remotion/produce.mjs','validate','02-dong-ho'),/753 frames/);
+  run(...args);
+  assert.ok(existsSync(join(dir,'episodes/03-dong-ho/plan.json')));
+  assert.deepEqual(readFileSync(script),draft);
+  assert.deepEqual(readFileSync(source),before);
+});
+
+test('Broken asset data rolls back a new episode without touching the source',t=>{
+  const {dir,run}=fixture(t);
+  symlinkSync(new URL('../node_modules',import.meta.url),join(dir,'node_modules'),'dir');
+  const source=join(dir,'public/episodes/01-ep01-short/vo.wav');
+  const before=readFileSync(source);
+  appendFileSync(join(dir,'assets.json'),JSON.stringify([
+    {match:'Bước',type:'chart',source:'/episodes/01-ep01-short/people.svg'},
+  ]));
+  assert.throws(()=>run('scripts/episode-new.mjs','bad','--assets=assets.json',
+    '--voice=public/episodes/01-ep01-short/vo.wav','--words=episodes/01-ep01-short/word_timestamps.json'));
+  assert.equal(existsSync(join(dir,'episodes/02-bad')),false);
+  assert.equal(existsSync(join(dir,'public/episodes/02-bad')),false);
+  assert.deepEqual(readFileSync(source),before);
 });

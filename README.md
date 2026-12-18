@@ -51,6 +51,8 @@ pnpm run test:baton
 
 ## Chuyển sang tập mới
 
+Có thể [tạo kịch bản tự động từ lời đọc](docs/script-automation.md) với `--text` hoặc cặp `--voice`, `--words`. Dùng `pnpm run script:check <id>` để rà lời, nhịp và bố cục mà không ghi đầu ra.
+
 1. Chạy `pnpm run episode:new <slug>` để tạo tập Remotion. Bản mẫu có mốc thời gian nháp. Thêm WAV thật và thay mốc trước khi dựng. Tùy chọn `--pipeline=director` tạo khung biên tập, bộ dựng Director hiện dành riêng cho `02-ep01-long`.
 2. Thay lời đọc WAV 48 kHz, kịch bản và word_timestamps.json cùng một bản thu. Dùng regions.json cho các vùng con theo tỉ lệ của hình. Cập nhật hoặc bỏ các vùng cũ. Chạy validate với mã mới.
 3. Chọn một mẫu trong [xưởng](gallery/index.html). Đổi đầu, cỡ và màu, tải SVG rồi đưa vào manifest. Xưởng xuất hình tĩnh có nhóm chỉnh sửa. Nếu cần chuyển động từng phần, tách lớp và đặt điểm xoay, tránh gắn cả người dẫn tĩnh lên người dẫn đã có rig.

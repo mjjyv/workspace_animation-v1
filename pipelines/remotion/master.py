@@ -81,6 +81,9 @@ if mode=='qa':
 else:
     mix()
     tmp=out/(prefix+'.pending.mp4')
-    run('-i',picture,'-i',out/'mix.wav','-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads',3,'-crf',16,'-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar',48000,'-ac',2,'-movflags','+faststart',tmp)
+    # Chromium previews can carry full-range YUV. Convert the levels as well as
+    # the range flag. Keep the reviewed ProRes mastering command unchanged.
+    levels=['-vf','scale=in_range=auto:out_range=tv,format=yuv420p','-color_range','tv'] if preview else []
+    run('-i',picture,'-i',out/'mix.wav',*levels,'-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads',3,'-crf',16,'-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar',48000,'-ac',2,'-movflags','+faststart',tmp)
     qa(tmp)
     tmp.replace(out/(prefix+'.mp4'))

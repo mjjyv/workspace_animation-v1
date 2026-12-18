@@ -85,3 +85,21 @@ test('Broken asset data rolls back a new episode without touching the source',t=
   assert.equal(existsSync(join(dir,'public/episodes/02-bad')),false);
   assert.deepEqual(readFileSync(source),before);
 });
+
+test('Full-range browser preview is mastered as limited-range H.264 and passes the production gate',t=>{
+  const {dir}=fixture(t);
+  cpSync('core/qa',join(dir,'core/qa'),{recursive:true});
+  const options={cwd:dir,stdio:'ignore'};
+  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=white:s=960x540:r=60:d=2',
+    '-vf','scale=out_range=pc','-threads','2','-c:v','libx264','-color_range','pc','input.mp4'],options);
+  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','sine=duration=2:sample_rate=48000','public/tone.wav'],options);
+  appendFileSync(join(dir,'props.json'),JSON.stringify({timeline:{
+    meta:{voiceover_file:'/tone.wav'},fps:60,totalFrames:120,cues:[],events:[],
+  }}));
+  execFileSync('python3',['pipelines/remotion/master.py','.','input.mp4','preview'],options);
+  const qa=JSON.parse(readFileSync(join(dir,'preview.qa.json')));
+  assert.equal(qa.status,'PASS');
+  assert.equal(qa.pix_fmt,'yuv420p');
+  assert.equal(qa.video.frame_count,120);
+  assert.ok(existsSync(join(dir,'preview.mp4')));
+});

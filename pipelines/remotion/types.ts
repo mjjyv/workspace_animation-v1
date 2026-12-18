@@ -35,7 +35,8 @@ export type TimelineObject={
  playSource?:string;
 };
 export type Timeline={
- meta:{staging?:string;episode_id:string;title:string;voiceover_file:string;bgm_track?:string};
+ meta:{staging?:string;episode_id:string;title:string;voiceover_file:string;bgm_track?:string;aspect?:'16:9'|'9:16';resolution?:string};
+ aspect?:'16:9'|'9:16';
  width:number;height:number;totalFrames:number;fps:number;
  objects:Record<string,TimelineObject>;
  events:Event[];

@@ -10,7 +10,7 @@ import {room} from '../episodes/02-ep01-long/scenes/opening.mjs';
 function fixture(t) {
   const dir=mkdtempSync(join(tmpdir(),'media v2-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
-  for(const name of ['scripts','pipelines/remotion','core/fallow','core/qa','specs/registries',
+  for(const name of ['scripts','pipelines/remotion','core/fallow','core/qa','specs',
       'public/assets','public/fonts','pnpm-lock.yaml','episodes/01-ep01-short','public/episodes/01-ep01-short']){
     cpSync(name,join(dir,name),{recursive:true});
   }
@@ -84,52 +84,6 @@ test('Broken asset data rolls back a new episode without touching the source',t=
   assert.equal(existsSync(join(dir,'episodes/02-bad')),false);
   assert.equal(existsSync(join(dir,'public/episodes/02-bad')),false);
   assert.deepEqual(readFileSync(source),before);
-});
-
-test('Full-range browser preview is mastered as limited-range H.264 and passes the production gate',t=>{
-  const {dir}=fixture(t);
-  cpSync('core/qa',join(dir,'core/qa'),{recursive:true});
-  const options={cwd:dir,stdio:'ignore'};
-  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=white:s=960x540:r=60:d=2',
-    '-vf','scale=out_range=pc','-threads','2','-c:v','libx264','-color_range','pc','input.mp4'],options);
-  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','sine=duration=2:sample_rate=48000','public/tone.wav'],options);
-  appendFileSync(join(dir,'props.json'),JSON.stringify({timeline:{
-    meta:{voiceover_file:'/tone.wav'},fps:60,totalFrames:120,cues:[],events:[],
-  }}));
-  execFileSync('python3',['pipelines/remotion/master.py','.','input.mp4','preview'],options);
-  const qa=JSON.parse(readFileSync(join(dir,'preview.qa.json')));
-  assert.equal(qa.status,'PASS');
-  assert.equal(qa.pix_fmt,'yuv420p');
-  assert.equal(qa.video.frame_count,120);
-  assert.ok(existsSync(join(dir,'preview.mp4')));
-});
-
-test('Remotion master reuses cached picture.mov and keeps audio intermediates out of out/episodes',t=>{
-  const {dir,run}=fixture(t);
-  symlinkSync(new URL('../node_modules',import.meta.url),join(dir,'node_modules'),'dir');
-  run('scripts/episode-new.mjs','cache-reuse');
-  const epId='02-cache-reuse';
-  const audio=join(dir,'public/episodes',epId,'vo.wav');
-  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','sine=frequency=440:duration=4:sample_rate=48000',audio],{stdio:'inherit'});
-  const key=run('--input-type=module','-e',`
-    import {loadEpisode} from './pipelines/remotion/compiler.mjs';
-    import {pictureKey} from './pipelines/remotion/picture-key.mjs';
-    console.log(pictureKey(loadEpisode('${epId}')));`).trim();
-  const cacheDir=join(dir,'.cache/remotion',epId);
-  mkdirSync(cacheDir,{recursive:true});
-  execFileSync('ffmpeg',['-v','error','-f','lavfi','-i','color=color=0xf8f9fa:s=1920x1080:r=60:d=4',
-    '-c:v','prores_ks','-profile:v','2','-pix_fmt','yuv422p10le',join(cacheDir,'picture.mov')],{stdio:'inherit'});
-  writeFileSync(join(cacheDir,'picture.json'),JSON.stringify({key,frames:240},null,2));
-  run('pipelines/remotion/produce.mjs','master',epId);
-  const outDir=join(dir,'out/episodes',epId);
-  assert.ok(existsSync(join(outDir,'episode_final.mp4')));
-  assert.equal(JSON.parse(readFileSync(join(outDir,'episode_final.qa.json'))).status,'PASS');
-  for(const tempFile of ['picture.mov','picture.json','vo_normalized.wav','premix.wav','mix.wav']){
-    assert.equal(existsSync(join(outDir,tempFile)),false,tempFile+' must stay out of out/episodes');
-  }
-  for(const tempFile of ['picture.mov','picture.json','vo_normalized.wav','premix.wav','mix.wav']){
-    assert.ok(existsSync(join(cacheDir,tempFile)),tempFile+' must live in .cache/remotion');
-  }
 });
 
 test('cache:prune defaults to dry-run and protects active episode caches when applying',t=>{

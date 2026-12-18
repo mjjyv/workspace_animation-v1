@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "name": "Fallow Visual & Motion Constitution (DQCS)",
+  "style_lock": {
+    "primary_groups": [
+      "Group 2: Stick Figure & Minimalist Line Art + Flat Vector",
+      "Group 6A: Kinetic Typography & Data-Driven Motion"
+    ],
+    "forbidden_styles": ["3D", "Anime", "Claymation", "Photorealistic"],
+    "head_variant_default": "mime",
+    "forbidden_head_features": ["eyebrows", "text_inside_head", "lip_sync"]
+  },
+  "render_spec": {
+    "fps": 60,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "default_aspect": "16:9",
+    "aspect_presets": {
+      "16:9": { "width": 1920, "height": 1080 },
+      "9:16": { "width": 1080, "height": 1920 }
+    }
+  },
+  "palette_60_30_10": {
+    "paper": { "hex": "#F8F9FA", "ratio": 0.6, "role": "background_whiteboard" },
+    "ink": { "hex": "#213242", "ratio": 0.3, "role": "lineart_typography_host" },
+    "accents": {
+      "ratio": 0.1,
+      "teal": { "hex": "#178379", "role": "scarf_primary_highlight" },
+      "terracotta": { "hex": "#E36548", "role": "shoes_baton_tip_marks" }
+    }
+  },
+  "safe_zones": {
+    "16:9": {
+      "margin_px": 24,
+      "min_whitespace_ratio": 0.3,
+      "max_canvas_occupancy": 0.6,
+      "min_text_px": 32,
+      "max_objects_per_page": 2
+    },
+    "9:16": {
+      "margin_px": 36,
+      "safe_top_ratio": 0.08,
+      "object_zone_ratio": 0.55,
+      "host_zone_ratio": 0.23,
+      "safe_bottom_ratio": 0.22,
+      "min_whitespace_ratio": 0.3,
+      "max_canvas_occupancy": 0.6,
+      "min_text_px": 32,
+      "max_objects_per_page": 2
+    }
+  },
+  "kinematics": {
+    "baton_length_px": 145,
+    "baton_total_px": 168,
+    "zoom_min": 1.0,
+    "zoom_max": 2.5,
+    "host_scale_exponent": -0.65,
+    "host_scale_min": 0.35,
+    "host_scale_max": 1.25
+  },
+  "pacing_limits": {
+    "max_static_sec": 3.0,
+    "hook_window_sec": 5.0,
+    "max_silence_gap_sec": 1.5,
+    "max_anchor_drift_frames": 2,
+    "beat_bands_sec": {
+      "fast_max": 1.5,
+      "balanced_max": 2.8
+    }
+  },
+  "audio_mastering": {
+    "sample_rate": 48000,
+    "channels": 2,
+    "max_true_peak_dbtp": -1.5,
+    "lufs_tolerance": 1.0,
+    "targets_lufs": {
+      "remotion": -14.0,
+      "director": -16.5,
+      "motion": -16.5
+    }
+  }
+}

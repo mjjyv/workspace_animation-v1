@@ -12,7 +12,9 @@ frames=t['totalFrames']
 rate=t['fps']
 samples=frames*48000//rate
 preview=mode=='preview'
-res='960x540' if preview else '1920x1080'
+w=int(t.get('width',1920))
+h=int(t.get('height',1080))
+res=f'{w//2}x{h//2}' if preview else f'{w}x{h}'
 prefix='preview' if preview else 'episode_final'
 def run(*args):
     sp.run(['ffmpeg','-nostdin','-v','error','-y',*map(str,args)],check=True)
@@ -78,7 +80,8 @@ def qa(mp4):
     points=sorted(set(min(frames-1,(e['start']+e['end'])//2) for e in t['events'] if e['kind']=='ACT')|{frames-1})
     select='+'.join(f'eq(n\\,{i})' for i in points)
     (out/(prefix+'.frames.json')).write_text(json.dumps(points))
-    run('-i',mp4,'-vf',f"select='{select}',scale=480:270,tile=3x{math.ceil(len(points)/3)}:padding=5:margin=5:color=0xdde4e4",'-frames:v',1,out/(prefix+'.sheet.png'))
+    thumb='270:480' if h>w else '480:270'
+    run('-i',mp4,'-vf',f"select='{select}',scale={thumb},tile=3x{math.ceil(len(points)/3)}:padding=5:margin=5:color=0xdde4e4",'-frames:v',1,out/(prefix+'.sheet.png'))
 if mode=='qa':
     qa(Path(picture))
 else:

@@ -61,3 +61,4 @@ pixels['sha256']=qa['sha256']
 if not custom:
     report('pilot.json',old)
 report('film.json',movie)
+run('python3','core/qa/check-frame-edges.py','--input',movie,'--story',Path('episodes')/episode/'story.json','--out',d/'edges.qa.json')

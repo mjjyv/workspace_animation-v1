@@ -57,23 +57,25 @@ function Plate({e,t,f,next,zoom}:{e:Event;t:Timeline;f:number;next?:Event;zoom:n
 }
 function Board({timeline:t,previewAudio}:Props){
   const f=useCurrentFrame(),v=view(t,f),sweep=t.presets['MOT:clear_sweep'];
-  const host=<svg width="1920" height="1080" style={{position:'absolute',overflow:'visible',zIndex:40}}><Host v={v} f={f}/></svg>;
+  const isVertical=t.height>t.width;
+  const aspect=isVertical?'9:16':'16:9';
+  const host=<svg width={t.width} height={t.height} style={{position:'absolute',overflow:'visible',zIndex:40}}><Host v={v} f={f}/></svg>;
   const behind=v.layers.some(l=>l.behind);
   const nextSamePage=(e:Event)=>{
-    const ep=canvasPage(e.box!),idx=v.layers.indexOf(e);
-    return v.layers.slice(idx+1).find(l=>{const p=canvasPage(l.box!);return p.px===ep.px&&p.py===ep.py});
+    const ep=canvasPage(e.box!,aspect),idx=v.layers.indexOf(e);
+    return v.layers.slice(idx+1).find(l=>{const p=canvasPage(l.box!,aspect);return p.px===ep.px&&p.py===ep.py});
   };
   return <AbsoluteFill style={{fontFamily:'LatoV2',background:'#F8F9FA',color:ink,overflow:'hidden'}}>
     <Fonts/>
     {previewAudio&&<Audio src={asset(t.meta.voiceover_file)}/>}
     <AbsoluteFill style={{zIndex:0,backgroundImage:'radial-gradient(#dce3e5 1.45px, transparent 1.5px)',backgroundSize:'44px 44px',opacity:.52}}/>
-    <AbsoluteFill style={{isolation:'isolate',transformOrigin:'0 0',transform:`translate(960px,540px) scale(${v.zoom}) translate(${-v.cam.x}px,${-v.cam.y}px)`}}>
+    <AbsoluteFill style={{isolation:'isolate',transformOrigin:'0 0',transform:`translate(${t.width/2}px,${t.height/2}px) scale(${v.zoom}) translate(${-v.cam.x}px,${-v.cam.y}px)`}}>
       {t.meta.staging==='birthday'?<><Birthday t={t} f={f}/>{host}</>:<>
       {behind&&<div style={{position:'absolute',inset:0,zIndex:5,pointerEvents:'none'}}>{host}</div>}
       <AbsoluteFill style={{zIndex:10,opacity:1-v.clear,transform:`translateX(${-sweep.exit_offset_px*v.clear}px)`}}>
         {[...v.layers].sort((a,b)=>Number(t.objects[a.name].type==='kinetic_text')-Number(t.objects[b.name].type==='kinetic_text')).map(e=>
           <Plate key={e.start+e.name} e={e} t={t} f={f} next={nextSamePage(e)} zoom={v.zoom}/>)}
-        <svg width="1920" height="1080" style={{position:'absolute',overflow:'visible',zIndex:30}}>
+        <svg width={t.width} height={t.height} style={{position:'absolute',overflow:'visible',zIndex:30}}>
           {v.marks.map(m=>{
             const u=tween(t,m,f),n=Math.max(1,Math.ceil(u*130));
             const pts=Array.from({length:n+1},(_,i)=>pen(m.box!,u*i/n,m.name==='circle_highlight'));
@@ -84,10 +86,10 @@ function Board({timeline:t,previewAudio}:Props){
       {!behind&&<div style={{position:'absolute',inset:0,zIndex:40,pointerEvents:'none'}}>{host}</div>}
       </>}
     </AbsoluteFill>
-    <div style={{position:'absolute',zIndex:50,opacity:Math.max(0,1-(v.zoom-1)*3),left:88,top:62,display:'flex',gap:20,alignItems:'center',fontWeight:900,fontSize:29,letterSpacing:1.5}}>
-      <span style={{width:20,height:20,background:coral,borderRadius:20}}/>{t.meta.title.toLocaleUpperCase('vi')}
+    <div style={{position:'absolute',zIndex:50,opacity:Math.max(0,1-(v.zoom-1)*3),left:isVertical?44:88,right:isVertical?44:undefined,top:isVertical?52:62,display:'flex',gap:isVertical?14:20,alignItems:'center',fontWeight:900,fontSize:isVertical?26:29,letterSpacing:1.5}}>
+      <span style={{width:isVertical?16:20,height:isVertical?16:20,flexShrink:0,background:coral,borderRadius:20}}/>{t.meta.title.toLocaleUpperCase('vi')}
     </div>
-    <div style={{position:'absolute',zIndex:50,bottom:49,left:90,right:90,height:5,borderRadius:6,background:'#dce5e6'}}>
+    <div style={{position:'absolute',zIndex:50,...(isVertical?{top:124,left:44,right:44}:{bottom:49,left:90,right:90}),height:5,borderRadius:6,background:'#dce5e6'}}>
       <div style={{height:5,background:teal,width:(100*(f+1)/t.totalFrames)+'%',borderRadius:6}}/>
     </div>
   </AbsoluteFill>;

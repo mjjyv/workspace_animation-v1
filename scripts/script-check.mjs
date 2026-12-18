@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {loadEpisode,fileFor,json,wordsOf} from '../pipelines/remotion/compiler.mjs';
 import {measure} from './speech.mjs';
 import {suggest,accent} from './automation.mjs';
-import {inspect} from './script-audit.mjs';
+import {inspect,auditPacing,auditBaton} from './script-audit.mjs';
 
 const [id,...flags]=process.argv.slice(2);
 try{
@@ -20,19 +20,23 @@ try{
     return {sentence,start,end,...suggest(sentence),accent:cue??null};
   });
   const audit=inspect(t);
+  const pacing=auditPacing(t);
+  const batonWarnings=auditBaton(t);
+  const allWarnings=[...audit.warnings,...batonWarnings,...pacing.warnings];
   const summary={
-    errors:audit.warnings.filter(w=>w.severity==='ERROR').length,
-    warns:audit.warnings.filter(w=>w.severity==='WARN').length,
-    infos:audit.warnings.filter(w=>w.severity==='INFO').length,
+    errors:allWarnings.filter(w=>w.severity==='ERROR').length,
+    warns:allWarnings.filter(w=>w.severity==='WARN').length,
+    infos:allWarnings.filter(w=>w.severity==='INFO').length,
   };
-  const report={id,duration,beats,...audit,summary};
+  const report={id,duration,beats,...audit,warnings:allWarnings,pacing,summary};
   if(flags.includes('--json'))console.log(JSON.stringify(report,null,2));
   else{
     console.log(id,beats.length+' câu',t.totalFrames+' khung hình');
     for(const b of beats)console.log(b.start,b.visual,JSON.stringify(b.label),b.action,b.accent?.phrase??'—');
     if(report.skipped)console.log(report.skipped);
-    for(const w of report.warnings)console.log(`[${w.severity}]`,w.code,w.id,w.start+'–'+w.end,w.reason);
-    console.log(`${summary.errors} lỗi (ERROR) · ${summary.warns} cảnh báo đệm (WARN) · ${summary.infos} ghi chú zoom/chuyển cảnh (INFO)`);
+    console.log(`pacing: level=${pacing.pacingLevel} · avg=${pacing.avgBeatSec}s/beat · max_static=${pacing.maxStaticSec}s (limit ${pacing.maxStaticLimitSec}s) · hook=${pacing.hookWithinWindow?'OK':'MISS'} (${pacing.firstVisualSec??'—'}s)`);
+    for(const w of allWarnings)console.log(`[${w.severity}]`,w.code,w.id,w.start+'–'+w.end,w.reason+(w.durationSec?` (${w.durationSec}s)`:''));
+    console.log(`${summary.errors} lỗi (ERROR) · ${summary.warns} cảnh báo (WARN) · ${summary.infos} ghi chú zoom/chuyển cảnh (INFO)`);
   }
   if(flags.includes('--strict')&&(summary.errors||report.skipped))process.exitCode=1;
 }catch(error){

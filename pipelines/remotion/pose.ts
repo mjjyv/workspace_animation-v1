@@ -28,6 +28,11 @@ export function pen(b:Box,u:number,circle:boolean){
 }
 export function sceneScale(t:Timeline,f:number,zoom=1,sitting=false,sitStart=0,standStart=0,page?:{px:number;py:number}){
   if(t.meta.staging==='birthday')return 1.19;
+  if(t.height>t.width){
+    let vBase=0.85;
+    if(sitting)vBase=mix(vBase,Math.min(0.70,hostScale(zoom)),smooth(sitStart,sitStart+18,f));
+    return zoom>1.001?Math.min(vBase,hostScale(zoom)):vBase;
+  }
   const past=t.events.filter(e=>e.start<=f);
   const cleared=past.findLast(e=>e.kind==='ACT'&&e.name==='sweep_clear'&&f>=e.end)?.end??0;
   const activeSweep=past.findLast(e=>e.kind==='ACT'&&e.name==='sweep_clear'&&f<e.end);
@@ -57,15 +62,20 @@ export function view(t:Timeline,f:number){
   const visible=past.filter(e=>e.start>=cleared);
   const layers=visible.filter(e=>e.kind==='OBJ'),marks=visible.filter(e=>e.name.endsWith('_highlight')&&e.kind==='ACT');
 
-  let zoom=1,cam={x:960,y:540};
+  const isVertical=t.height>t.width;
+  const aspect=isVertical?'9:16':'16:9';
+  const halfW=(t.width||1920)/2,halfH=(t.height||1080)/2;
+  const defaultFeet=isVertical?{x:320,y:1460}:{x:335,y:776};
+
+  let zoom=1,cam={x:halfW,y:halfH};
   for(const e of past.filter(e=>e.kind==='CAM'||(e.kind==='ACT'&&e.name==='sweep_clear'&&e.from&&e.root&&e.from.x!==e.root.x))){
     const u=tween(t,e,f);
     if(e.kind==='CAM'){
       zoom=mix(zoom,e.zoom!,u);
-      cam=between(cam,e.box?center(e.box):{x:960,y:540},u);
+      cam=between(cam,e.box?center(e.box):{x:halfW,y:halfH},u);
     }else{
-      const p=canvasPage({x:e.root!.x,y:e.root!.y-100,w:1,h:1});
-      cam=between(cam,{x:p.px+960,y:p.py+540},u);
+      const p=canvasPage({x:e.root!.x,y:e.root!.y-100,w:1,h:1},aspect);
+      cam=between(cam,{x:p.px+halfW,y:p.py+halfH},u);
     }
   }
   const pilot=t.meta.staging==='birthday';
@@ -77,11 +87,11 @@ export function view(t:Timeline,f:number){
     cam={x:960,y:540};
   }
   const rootAct=past.findLast(a=>(a.kind==='ACT'&&(a.name==='sit_on'||a.name==='walk_to'||(a.parent&&(a.from?.x!==a.root?.x||a.from?.y!==a.root?.y))||(a.name==='sweep_clear'&&a.from&&a.root)))||(a.kind==='CAM'&&a.from&&a.root&&(a.from.x!==a.root.x||a.from.y!==a.root.y)));
-  const base=rootAct?between(rootAct.from!,rootAct.root!,easeInOutCubic(progress(f,rootAct.start,rootAct.end-1))):{x:335,y:776};
+  const base=rootAct?between(rootAct.from!,rootAct.root!,easeInOutCubic(progress(f,rootAct.start,rootAct.end-1))):{...defaultFeet};
   const sitting=!!rootAct&&rootAct.name==='sit_on'&&layers.some(e=>e.name===rootAct.target?.split('.')[0]);
   const prevSit=past.findLast(a=>a.kind==='ACT'&&a.name==='sit_on');
   const standStart=!sitting&&prevSit&&rootAct&&rootAct!==prevSit?rootAct.start:0;
-  const activePage=canvasPage(layers.at(-1)?.box??{x:base.x,y:base.y-100,w:1,h:1});
+  const activePage=canvasPage(layers.at(-1)?.box??{x:base.x,y:base.y-100,w:1,h:1},aspect);
   const scale=sceneScale(t,f,zoom,sitting,rootAct?.start??0,standStart,activePage);
   // A high approach clears the left tick labels before crossing into the plot.
   const overChart=sitting&&t.meta.staging==='chart_leap'&&rootAct?.parent&&
@@ -97,7 +107,7 @@ export function view(t:Timeline,f:number){
   const step=pilot?travel(f,0,63,148,270,scale,49):
     rootAct?.name==='walk_to'?travel(f,rootAct.start,rootAct.end-1,rootAct.from!.x,rootAct.root!.x,scale,49):undefined;
   const feet={x:step?.x??base.x,y:pilot?834:base.y-jump};
-  if(!pilot){
+  if(!pilot&&!isVertical){
     const topMargin=sitting?289*scale+28:458*scale;
     const botMargin=sitting?40*scale+28:35*scale;
     const minCy=sitting?feet.y+botMargin-540/zoom:feet.y-460/zoom+35*scale;
@@ -110,10 +120,15 @@ export function view(t:Timeline,f:number){
       if(pxMin<=pxMax)cam.x=clamp(cam.x,Math.min(pxMin,feet.x+(960/zoom-134*scale)),Math.max(pxMax,feet.x-(960/zoom-134*scale)));
       if(pyMin<=pyMax)cam.y=clamp(cam.y,pyMin,pyMax);
     }
+  }else if(isVertical&&zoom>1.001){
+    const pxMin=activePage.px+halfW/zoom,pxMax=activePage.px+t.width-halfW/zoom;
+    const pyMin=activePage.py+halfH/zoom,pyMax=activePage.py+t.height-halfH/zoom;
+    if(pxMin<=pxMax)cam.x=clamp(cam.x,pxMin,pxMax);
+    if(pyMin<=pyMax)cam.y=clamp(cam.y,pyMin,pyMax);
   }
   const {think,proud,nod,focus}=p;
   const lastParent=acts.findLast(e=>e.parent)?.parent;
-  const dir=pilot?1:((sitting&&focus?.box?center(focus.box).x:sitting&&lastParent?center(lastParent).x:lastParent?.x??960)<feet.x?-1:1);
+  const dir=pilot?1:isVertical?((focus?.box?center(focus.box).x:lastParent?center(lastParent).x:halfW)<feet.x?-1:1):((sitting&&focus?.box?center(focus.box).x:sitting&&lastParent?center(lastParent).x:lastParent?.x??960)<feet.x?-1:1);
   const walk=(step?.stride.swing??0)*dir*(pilot?.24:1);
   const origin={...feet,dir,scale};
   const contacts=footContacts(step?.stride,origin);

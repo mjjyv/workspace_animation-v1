@@ -6,7 +6,13 @@ description: Dựng hoặc sửa tập minh hoạ người que trong media-conte
 # Quy trình sản xuất hoạt hình người que (`media-content-v2`)
 
 Làm việc từ gốc `media-content-v2`. Nếu shell không thấy `pnpm`/`node`, chạy `export PATH="$HOME/.local/bin:$PATH"`.
-Đọc [prompt đạo diễn](../../../docs/prompt.md) trước khi chỉnh sáng tạo và xác định đúng 1 trong 3 pipeline dưới đây.
+Đọc [prompt đạo diễn](../../../docs/prompt.md) trước khi chỉnh sáng tạo và xác định pipeline cho từng tập.
+
+## Khi dựng nhiều tập hoặc demo
+
+Đọc [quy trình theo lô](../../../docs/production-series.md). Kiểm tra danh sách với `pnpm run batch --manifest danh-sach.json --run lan-01 --check`. Dùng lại lệnh với `--resume` thay `--check` khi đầu vào giữ nguyên. Nếu cần thử ngẫu nhiên, thay `--manifest danh-sach.json` bằng `--demo` và lưu số trong `seed.json`. Duyệt từng tệp qua trang HTML, kiểm tra cảnh báo bố cục, phụ đề, ảnh và tiếng. Chỉ bàn giao các mục đạt QA. Ghi rõ các mục lỗi hoặc còn cần kiểm tra bằng mắt.
+
+Tạo Director mới bằng `episode:new` với `--pipeline=director --voice=vo.wav --words=words.json`. Dùng bố cục dữ liệu, quỹ đạo hoặc thẻ chữ, xem lại từ neo và mốc ảnh đại diện. Bản dài dưới đây có dàn cảnh và nhạc riêng.
 
 ## 1. Phim dài 89 giây (`pipelines/director/` · `EP01-long`)
 Tham chiếu [quy trình dựng](../../../pipelines/director/README.md) và [15 nhịp hình](../../../episodes/02-ep01-long/story.json).

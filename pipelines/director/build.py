@@ -4,22 +4,17 @@ from concurrent.futures import ThreadPoolExecutor
 import argparse, hashlib, json, os, shutil, subprocess as sp, tempfile
 base=Path(__file__).resolve().parents[2]
 os.chdir(base)
-out=base/'out/episodes/02-ep01-long'
-out.mkdir(exist_ok=True,parents=True)
-story=json.loads((base/'episodes/02-ep01-long/story.json').read_text())
-fps=story['fps']
-frames=round(story['duration']*fps)
 ff=['ffmpeg','-nostdin','-loglevel','error','-xerror','-y']
 def run(*args):sp.run(list(map(str,args)),check=True)
 def digest(file):
     with file.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-cache=base/'.cache/director/02-ep01-long'
 renderer=sp.check_output(['ffmpeg','-version'])+sp.check_output(['fc-match','-f','%{file}','Lato:weight=black'])
 def picture(job):
     i,start,end,folder=job
     clip=folder/f'{i:02}.mp4'
     with tempfile.TemporaryDirectory(prefix='frames-',dir=folder) as d:
-        run('node','pipelines/director/frames.mjs',d,start,end,1920)
+        if custom:run('node','pipelines/director/series.mjs',episode,d,start,end)
+        else:run('node','pipelines/director/frames.mjs',d,start,end,1920)
         options=['-filter_threads',1,'-an','-c:v','libx264','-preset','veryfast','-crf',15,
                  '-pix_fmt','yuv420p','-threads',3,'-video_track_timescale',60000]
         h=hashlib.sha256(renderer+str([fps,options]).encode())
@@ -40,7 +35,30 @@ def picture(job):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--jobs',type=int,choices=range(1,5),default=2)
+    global episode,custom,out,story,fps,frames,cache
+    parser.add_argument('--episode',default='02-ep01-long')
+    parser.add_argument('--validate-only',action='store_true')
     args=parser.parse_args()
+    episode=args.episode
+    custom=episode!='02-ep01-long'
+    if custom:run('node','pipelines/director/series.mjs',episode)
+    source=base/'episodes'/episode
+    story=json.loads((source/'story.json').read_text())
+    fps=story['fps']
+    frames=round(story['duration']*fps)
+    out=base/'out/episodes'/episode
+    cache=base/'.cache/director'/episode
+    if custom:
+        import wave
+        with wave.open(str(source/'vo.wav')) as voice:
+            n=voice.getnframes()
+            last=max(w['start_s']+w['dur_s'] for w in json.loads((source/'words.json').read_text()))
+            if voice.getframerate()!=48000 or not round(last*48000)<=n<=frames*800:
+                raise ValueError('Voice length or sample rate')
+    if args.validate_only:
+        if not custom:run('node','--input-type=module','-e',"import {story,validate} from './pipelines/director/timeline.mjs';import {renderFrame} from './pipelines/director/frames.mjs'; for(const s of story.shots)renderFrame(Math.round(s.at*60))")
+        return
+    out.mkdir(exist_ok=True,parents=True)
     cache.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='edit-',dir=out) as tmp:
         root=Path(tmp)
@@ -48,11 +66,18 @@ def main():
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             parts=pool.map(picture,[(i,a,b,root) for i,(a,b) in enumerate(zip(marks,marks[1:]))])
             (root/'list').write_text(''.join(parts))
-        run('python3','pipelines/director/audio.py',root/'mix.wav')
+        if custom:
+            run(*ff,'-i',source/'vo.wav','-af',f'apad=whole_len={frames*800},loudnorm=I=-16.5:TP=-3.4:LRA=9',
+                '-ar',48000,'-ac',2,'-c:a','pcm_s24le',root/'mix.wav')
+        else:run('python3','pipelines/director/audio.py',root/'mix.wav')
         chapter=';FFMETADATA1\n'
         cues=story['chapters']+[{'at':story['duration']}]
         for a,b in zip(cues,cues[1:]):
-            chapter+=f"[CHAPTER]\nTIMEBASE=1/{fps}\nSTART={round(a['at']*fps)}\nEND={round(b['at']*fps)}\ntitle={a['title']}\n"
+            title=a['title']
+            if custom:
+                if not isinstance(title,str) or not title.isprintable():raise ValueError('Invalid chapter')
+                title=''.join(('\\' if c in '\\=;#' else '')+c for c in title)
+            chapter+=f"[CHAPTER]\nTIMEBASE=1/{fps}\nSTART={round(a['at']*fps)}\nEND={round(b['at']*fps)}\ntitle={title}\n"
         (root/'chapters').write_text(chapter)
         movie=root/'fallow.mp4'
         run(*ff,'-f','concat','-safe',0,'-i',root/'list','-i',root/'mix.wav','-i',root/'chapters',

@@ -1,5 +1,10 @@
 # Media Content v2 · Hoạt hình minh hoạ 2D
 
+## Dựng theo lô
+
+Xem [hướng dẫn sản xuất nhiều tập](docs/production-series.md) và [các quyết định từ bộ tài liệu 02](docs/study-02.md). Chạy `pnpm run batch --demo --run thu-01 --check`, rồi chạy `pnpm run batch --demo --run thu-01 --resume` để dựng 13 phim thử. Mở `out/batches/thu-01/index.html` để đối chiếu. Dùng tên lượt mới khi thay đầu vào.
+
+
 **[Xem phim Fallow 89 giây](out/episodes/02-ep01-long/fallow.mp4)** · [Phòng duyệt và ghi chú](out/episodes/02-ep01-long/index.html) · [Đối chiếu 13 giây](out/episodes/02-ep01-long/compare.mp4) · [Phụ đề Việt](out/episodes/02-ep01-long/fallow.vi.srt)
 
 Bản dài “Nghịch lý ngày sinh” dựng theo 4 chương, 15 nhịp và 295 mốc lời Việt. Từ hai tờ lịch đến mạng 253 cặp, mỗi hình giải quyết một phần câu hỏi. [Phân tích 11 đoạn của learn-01](docs/learn-01.md) và [khung dựng phim có lời](pipelines/director/README.md) giải thích các quyết định. Dựng lại bằng `pnpm run director:build`. Để xem mẫu cạnh phim mới, chạy `pnpm run director:learn` với nguồn cục bộ rồi mở `out/episodes/02-ep01-long/learn.html`.
@@ -53,7 +58,7 @@ pnpm run test:baton
 
 Có thể [tạo kịch bản tự động từ lời đọc](docs/script-automation.md) với `--text` hoặc cặp `--voice`, `--words`. Dùng `pnpm run script:check <id>` để rà lời, nhịp và bố cục mà không ghi đầu ra.
 
-1. Chạy `pnpm run episode:new <slug>` để tạo tập Remotion. Bản mẫu có mốc thời gian nháp. Thêm WAV thật và thay mốc trước khi dựng. Tùy chọn `--pipeline=director` tạo khung biên tập, bộ dựng Director hiện dành riêng cho `02-ep01-long`.
+1. Chạy `pnpm run episode:new <slug>` để tạo tập Remotion. Bản mẫu có mốc thời gian nháp. Thêm WAV thật và thay mốc trước khi dựng. Tùy chọn `--pipeline=director` nhận WAV và mốc từ để tạo chuỗi cảnh cùng danh sách dựng.
 2. Thay lời đọc WAV 48 kHz, kịch bản và word_timestamps.json cùng một bản thu. Dùng regions.json cho các vùng con theo tỉ lệ của hình. Cập nhật hoặc bỏ các vùng cũ. Chạy validate với mã mới.
 3. Chọn một mẫu trong [xưởng](gallery/index.html). Đổi đầu, cỡ và màu, tải SVG rồi đưa vào manifest. Xưởng xuất hình tĩnh có nhóm chỉnh sửa. Nếu cần chuyển động từng phần, tách lớp và đặt điểm xoay, tránh gắn cả người dẫn tĩnh lên người dẫn đã có rig.
 4. Duyệt hình ở tốc độ thật và khi tắt tiếng. Kiểm tra QA, nguồn tư liệu, quyền giọng đọc trước khi phát hành. [Quy trình dùng lại](.agents/skills/stick-figure-production/SKILL.md).

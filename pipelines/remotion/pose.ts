@@ -83,7 +83,17 @@ export function view(t:Timeline,f:number){
   const standStart=!sitting&&prevSit&&rootAct&&rootAct!==prevSit?rootAct.start:0;
   const activePage=canvasPage(layers.at(-1)?.box??{x:base.x,y:base.y-100,w:1,h:1});
   const scale=sceneScale(t,f,zoom,sitting,rootAct?.start??0,standStart,activePage);
-  const jump=sitting?Math.sin(progress(f,rootAct!.start,rootAct!.end)*Math.PI)*70:0;
+  // A high approach clears the left tick labels before crossing into the plot.
+  const overChart=sitting&&t.meta.staging==='chart_leap'&&rootAct?.parent&&
+    t.objects[rootAct.target!.split('.')[0]]?.type==='chart';
+  if(overChart){
+    const u=progress(f,rootAct.start,rootAct.end-1);
+    const crest=rootAct.parent!.y+rootAct.parent!.h*.205;
+    base.x=mix(rootAct.from!.x,rootAct.root!.x,smooth(.22,.91,u));
+    base.y=mix(rootAct.from!.y,crest,smooth(0,.48,u))+
+      (rootAct.root!.y-crest)*smooth(.71,1,u);
+  }
+  const jump=sitting&&!overChart?Math.sin(progress(f,rootAct!.start,rootAct!.end)*Math.PI)*70:0;
   const step=pilot?travel(f,0,63,148,270,scale,49):
     rootAct?.name==='walk_to'?travel(f,rootAct.start,rootAct.end-1,rootAct.from!.x,rootAct.root!.x,scale,49):undefined;
   const feet={x:step?.x??base.x,y:pilot?834:base.y-jump};

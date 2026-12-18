@@ -1,0 +1,57 @@
+{
+  "jobs": [
+    {
+      "id": "motion-02",
+      "scene": 2,
+      "pipeline": "motion",
+      "settings": {
+        "entry": -7,
+        "zoom": 93,
+        "mirror": false
+      },
+      "title": "Bạn đồng hành",
+      "formats": [
+        "1:1"
+      ]
+    },
+    {
+      "id": "motion-01",
+      "scene": 1,
+      "pipeline": "motion",
+      "settings": {
+        "entry": -16,
+        "zoom": 93,
+        "mirror": false
+      },
+      "title": "Một ý tưởng",
+      "formats": [
+        "4:5"
+      ]
+    },
+    {
+      "id": "motion-06",
+      "scene": 6,
+      "pipeline": "motion",
+      "settings": {
+        "entry": -5,
+        "zoom": 100,
+        "mirror": true
+      },
+      "title": "Điểm tựa"
+    },
+    {
+      "id": "motion-12",
+      "scene": 12,
+      "pipeline": "motion",
+      "settings": {
+        "entry": 6,
+        "zoom": 97,
+        "mirror": false
+      },
+      "title": "Cơn mưa bất chợt",
+      "formats": [
+        "9:16"
+      ]
+    }
+  ]
+}

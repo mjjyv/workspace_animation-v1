@@ -119,14 +119,33 @@ const storyTemplate = {
 
 let draft,raw,wav;
 if (Object.keys(input).length) {
-  if (pipeline!=='remotion'||!!input.voice!==!!input.words||(!input.text&&!input.voice))
-    throw Error('Remotion cần --text hoặc cặp --voice và --words');
+  if (!!input.voice!==!!input.words||(!input.text&&!input.voice))
+    throw Error('Cần --text hoặc cặp --voice và --words');
   const {plan}=await import('./automation.mjs');
-  const {estimate}=await import('./speech.mjs');
+  const {estimate,splitSpeech,measure}=await import('./speech.mjs');
   const transcript=input.text?readFileSync(input.text,'utf8'):undefined;
   raw=input.words?JSON.parse(readFileSync(input.words,'utf8')):estimate(transcript);
   wav=input.voice?readFileSync(input.voice):undefined;
-  draft=plan({id:episodeId,title:episodeTitle,raw,wav,transcript,
+  if (pipeline==='director') {
+    if (!wav||input.assets) throw Error('Director cần WAV và mốc từ, không dùng --assets');
+    const {words,beats}=splitSpeech(raw,transcript);
+    const {duration}=measure(wav,words);
+    const {suggest}=await import('./automation.mjs');
+    const labels=input.labels?JSON.parse(readFileSync(input.labels,'utf8')):beats.map(b=>suggest(b.sentence).label);
+    if (!Array.isArray(labels)||labels.length!==beats.length||labels.some(v=>typeof v!=='string'||!v.trim()||v.length>40))
+      throw Error('Cần một nhãn ngắn cho mỗi nhịp');
+    storyTemplate.duration=Math.ceil(duration);
+    storyTemplate.shots=beats.map(({sentence,offset},i)=>{
+      const at=i?Math.floor(words[offset].start*60)/60:0;
+      const end=i+1<beats.length?Math.floor(words[beats[i+1].offset].start*60)/60:storyTemplate.duration;
+      if(end<=at)throw Error('Hai cảnh trùng khung hình');
+      const {intent,visual}=suggest(sentence);
+      return {at,title:episodeTitle,layout:'room',role:intent,focus:visual,value:labels[i],anchor:offset,poster:at+(end-at)*.7};
+    });
+    const original=Array.isArray(raw)?raw:raw.word_segments??raw.segments.flatMap(s=>s.words);
+    raw=words.map((w,i)=>({text:original[i].text??original[i].word??original[i].w,start_s:w.start,dur_s:w.end-w.start}));
+    if (dryRun) console.log(JSON.stringify(storyTemplate,null,2));
+  } else draft=plan({id:episodeId,title:episodeTitle,raw,wav,transcript,
     assets:input.assets?JSON.parse(readFileSync(input.assets,'utf8')):undefined,
     labels:input.labels?JSON.parse(readFileSync(input.labels,'utf8')):undefined});
 }
@@ -171,7 +190,9 @@ try {
     }
   } else {
     save('story.json',storyTemplate);
-    save('words.json',[]);
+    save('words.json',raw??[]);
+    save('batch.json',{jobs:[{id:episodeId,pipeline}]});
+    if(wav)writeFileSync(join(epDir,'vo.wav'),wav,{flag:'wx'});
   }
 } catch(error) {
   for(const dir of created.reverse())rmSync(dir,{recursive:true,force:true});
@@ -185,7 +206,7 @@ if (pipeline === 'remotion') {
   if (!wav) console.log('  Mốc nháp. Thêm vo.wav 48 kHz, thay lời, thời lượng và mốc từ trước khi dựng.');
   console.log(`  Next:   pnpm produce validate ${episodeId}`);
 } else {
-  console.log('  Khung biên tập. Cần bổ sung lời, cảnh và bộ dựng riêng trước khi xuất phim.');
-  console.log(`  Output: out/episodes/${episodeId}/`);
-  console.log(`  Cache:  .cache/director/${episodeId}/`);
+  if(!wav)console.log('  Bổ sung vo.wav và words.json trước khi dựng.');
+  console.log(`  pnpm run batch --manifest episodes/${episodeId}/batch.json --run ${episodeId}`);
+  console.log(`  Output: out/batches/${episodeId}/`);
 }

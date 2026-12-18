@@ -33,3 +33,10 @@ Dự án tách bạch lớp lõi `core/` (`core/fallow/`, `core/svg-rig/`, `core
 - Luôn chạy `pnpm run typecheck` và `pnpm test` sau khi sửa mã.
 - Đo QA trên chính tệp MP4 sau mã hoá (`qa.json`, `core/qa/check-baton.sh`, `pixels.json`, `pipelines/motion/verify.py`). Khi thay font tại chỗ cho Director, xoá cache `.cache/director/02-ep01-long` trước khi dựng lại.
 - **Tách bạch kỹ thuật và thẩm mỹ**: Kết quả test/QA đạt chỉ xác nhận mặt kỹ thuật; không tự tuyên bố đã khớp âm hoặc diễn xuất tự nhiên khi chưa kiểm tra hình/frame thực tế hoặc còn dùng thời gian nháp.
+
+## 6. Sản xuất nhiều tập
+
+- Dùng [quy trình theo lô](docs/production-series.md) cho tập mới, kiểm tra hồi quy hoặc chuyển tỉ lệ. Mỗi lượt ghi riêng trong `out/batches`. Giữ nguyên tập, video, tài sản nguồn và báo cáo đã duyệt. Không dùng mặc định của lệnh dựng đơn lẻ trên bản duyệt.
+- Kiểm tra mã tập, mốc lời, vùng con, giấy phép tài sản và chế độ dựng trước khi xuất. Dùng `--resume` khi nguồn giữ nguyên. Khác đầu vào thì tạo tên lượt khác. Không tự sửa mã kiểm chứng để bỏ qua cổng QA.
+- Tập Director mới dùng bố cục của `pipelines/director/series.mjs`. Giữ nhánh dựng riêng của `02-ep01-long`. Dữ liệu, mốc từ và âm thanh đi theo mã tập. Tách ví dụ ngẫu nhiên khỏi nguồn đã duyệt và lưu seed.
+- Giữ các thư mục học ở máy cục bộ. Chỉ ghi lại nguyên tắc đã áp dụng và kết quả đo. Phân biệt kết quả kiểm tra kỹ thuật với duyệt biên tập.

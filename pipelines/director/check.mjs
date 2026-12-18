@@ -1,7 +1,10 @@
 // Check the grip from the rig and two independent pixel signals from the H.264 film.
 import {writeFileSync} from 'node:fs';
-import {renderFrame} from './frames.mjs';
-import {story} from './timeline.mjs';
+import {renderFrame as legacy} from './frames.mjs';
+import {story as pilot} from './timeline.mjs';
+import {series} from './series.mjs';
+const id=process.argv[3];
+const {renderFrame,story}=id?series(id):{renderFrame:legacy,story:pilot};
 const w=800,h=450,ratio=w/1200,bytes=Buffer.alloc(w*h*3);
 const failures=[];
 let frame=0,fill=0,shown=0,fades=0,minInk=10,control=0,minPixels=Infinity;
@@ -19,12 +22,12 @@ function inspect(){
  const svg=renderFrame(frame),time=frame/story.fps;
  // The entire actor dissolves at the end of the network explanation.
  const tip=svg.match(/data-tip="([^"]+)"/);
- const expected=time<25.75||(time>=29&&time<49.56)||time>=82.65;
+ const expected=!!id||time<25.75||(time>=29&&time<49.56)||time>=82.65;
  if(expected!==Boolean(tip))failures.push({frame,reason:'Unexpected actor state'});
  if(tip){
    const [x,y,X,Y,s]=tip[1].split(' ').map(Number);
    if(Math.abs(Math.hypot(X-x,Y-y)-s*145)>1e-6)failures.push({frame,reason:'Baton length'});
-   if(time>=49.28&&time<49.56)fades++;
+   if(!id&&time>=49.28&&time<49.56)fades++;
    else{
      shown++;
      let hits=0;

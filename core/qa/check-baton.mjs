@@ -1,6 +1,6 @@
 // Decode the actual export at half scale. Test for ink along the shaft and coral at the tip.
 import {readFileSync,writeFileSync} from 'node:fs';
-import {view} from '../src/pose.ts';
+import {view} from '../../pipelines/remotion/pose.ts';
 const dir=process.argv[2];
 const {timeline:t}=JSON.parse(readFileSync(dir+'/props.json','utf8'));
 const width=t.width/2,height=t.height/2;

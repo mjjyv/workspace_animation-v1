@@ -5,9 +5,10 @@
  *   pnpm run episode:new <slug> [--pipeline=remotion|director] [--title="..."] [--dry-run]
  */
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = resolve(new URL('..', import.meta.url).pathname);
+const root = fileURLToPath(new URL('..', import.meta.url));
 const args = process.argv.slice(2);
 
 let slug = '';
@@ -42,7 +43,7 @@ const episodesDir = join(root, 'episodes');
 const existing = existsSync(episodesDir) ? readdirSync(episodesDir) : [];
 let maxNum = -1;
 for (const name of existing) {
-  const m = /^(\d{2})-/.exec(name);
+  const m = /^(\d{2,})-/.exec(name);
   if (m) maxNum = Math.max(maxNum, Number(m[1]));
 }
 const nextNum = String(maxNum + 1).padStart(2, '0');
@@ -51,9 +52,9 @@ const episodeTitle = title || cleanSlug.replace(/-/g, ' ');
 
 const epDir = join(episodesDir, episodeId);
 const pubDir = join(root, 'public', 'episodes', episodeId);
-const outDir = join(root, 'out', 'episodes', episodeId);
 
-if (existsSync(epDir)) {
+
+if (existsSync(epDir) || existsSync(pubDir) || existsSync(join(root, 'out', 'episodes', episodeId))) {
   console.error('Episode already exists:', epDir);
   process.exit(1);
 }
@@ -81,22 +82,23 @@ const manifest = {
 
 const scriptTemplate = `---
 episode_id: "${episodeId}"
-title: "${episodeTitle}"
+title: ${JSON.stringify(episodeTitle)}
 fps: 60
 resolution: "1920x1080"
 voiceover_file: "/episodes/${episodeId}/vo.wav"
+target_duration_sec: 4
+status: DRAFT
 target_lufs: -14
 ---
 
 ## Asset Manifest
 | ID | Type | Source | Regions |
 |---|---|---|---|
-| \`hero_card\` | \`kinetic_text\` | \`"Hello ${episodeTitle}"\` | \`center\` |
+| \`hero_card\` | \`kinetic_text\` | \`"Xin chào"\` | \`center\` |
 
-## Script
-
-> [OBJ:hero_card size=large] [ACT:present -> hero_card]
-Câu mở đầu mẫu cho tập ${episodeId}.
+## SCENE 01
+**VO:** "Xin chào."
+> @during [OBJ:hero_card | pos=center | size=large] [ACT:type_text -> hero_card]
 `;
 
 const storyTemplate = {
@@ -105,14 +107,14 @@ const storyTemplate = {
   fps: 60,
   duration: 10,
   chapters: [{ at: 0, title: 'Mở đầu' }],
-  shots: [{ at: 0, title: 'Nhịp 1', layout: 'opening' }],
+  shots: [{ at: 0, title: 'Nhịp 1', layout: 'room', role: 'Mở đầu', focus: 'Giới thiệu chủ đề', poster: 2 }],
 };
 
 if (dryRun) {
   console.log('[dry-run] Would create episode:', episodeId);
   console.log('  dir:', epDir);
   if (pipeline === 'remotion') console.log('  public:', pubDir);
-  console.log('  output:', outDir);
+  console.log('  output:', manifest.outputDir);
   console.log('  manifest:', JSON.stringify(manifest, null, 2));
   process.exit(0);
 }
@@ -124,7 +126,9 @@ if (pipeline === 'remotion') {
   mkdirSync(pubDir, { recursive: true });
   writeFileSync(join(epDir, 'episode_script.md'), scriptTemplate);
   writeFileSync(join(epDir, 'regions.json'), '{}\n');
-  writeFileSync(join(epDir, 'word_timestamps.json'), '[]\n');
+  writeFileSync(join(epDir, 'word_timestamps.json'), JSON.stringify([
+    {text:'Xin', start_s:0.1, dur_s:0.4}, {text:'chào', start_s:0.5, dur_s:0.5},
+  ], null, 2) + '\n');
 } else {
   writeFileSync(join(epDir, 'story.json'), JSON.stringify(storyTemplate, null, 2) + '\n');
   writeFileSync(join(epDir, 'words.json'), '[]\n');
@@ -134,8 +138,10 @@ console.log(`Created ${pipeline} episode: ${episodeId}`);
 console.log(`  Source: episodes/${episodeId}/`);
 if (pipeline === 'remotion') {
   console.log(`  Assets: public/episodes/${episodeId}/`);
+  console.log('  Mốc nháp. Thêm vo.wav 48 kHz, thay lời, thời lượng và mốc từ trước khi dựng.');
   console.log(`  Next:   pnpm produce validate ${episodeId}`);
 } else {
+  console.log('  Khung biên tập. Cần bổ sung lời, cảnh và bộ dựng riêng trước khi xuất phim.');
   console.log(`  Output: out/episodes/${episodeId}/`);
   console.log(`  Cache:  .cache/director/${episodeId}/`);
 }

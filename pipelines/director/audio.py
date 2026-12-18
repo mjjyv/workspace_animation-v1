@@ -3,7 +3,7 @@ from pathlib import Path
 import argparse, json, re, subprocess, tempfile, wave
 
 root = Path(__file__).resolve().parents[2]
-vo = root / 'episodes/EP01-long/vo.wav'
+vo = root / 'episodes/02-ep01-long/vo.wav'
 rate, seconds = 48_000, 89
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('output', type=Path)

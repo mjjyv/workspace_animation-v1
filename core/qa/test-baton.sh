@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Negative control for the pilot. Mask one frame only in the decoded stream.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d)
 trap 'rm -f "$tmp/props.json" "$tmp/baton.qa.json"; rmdir "$tmp"' EXIT
 cp out/episodes/01-ep01-short/props.json "$tmp/props.json"

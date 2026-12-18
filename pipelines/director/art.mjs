@@ -1,6 +1,6 @@
 import {I,T,R,W,L,B,rep,group,path,line,rect,el,dot,txt,star,mix,smooth,fade,clamp} from '../../core/svg-rig/art.mjs';
 import {actor,walk} from '../../core/svg-rig/rig.mjs';
-import {face} from '../../episodes/01-ep01-short/scenes/birthdayArt.ts';
+import {face} from '../../core/fallow/portrait.ts';
 import {story,current} from './timeline.mjs';
 export * from '../../core/svg-rig/art.mjs';
 export const paper='#faf8f1',sun='#ffca5c',night='#182e3a',quiet='#49676b',clay='#bd442e',green='#086b63';

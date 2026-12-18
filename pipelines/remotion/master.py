@@ -1,5 +1,5 @@
 """Two-pass loudness, sample-based Foley and staged MP4 QA. Run through produce.mjs."""
-import json, math, re, subprocess as sp, sys
+import hashlib, json, math, re, subprocess as sp, sys
 from pathlib import Path
 directory,picture,mode=sys.argv[1:]
 out=Path(directory)
@@ -67,6 +67,8 @@ def qa(mp4):
         q['status']='FAIL';q['issues'].append('Codec / CFR / audio format or length mismatch')
     if q['black_segments']:
         q['status']='FAIL';q['issues'].append('Black segment on whiteboard')
+    with mp4.open('rb') as stream:
+        q['sha256']=hashlib.file_digest(stream,'sha256').hexdigest()
     q.update(file=str(out/(prefix+'.mp4')),pix_fmt=v['pix_fmt'],channels=a['channels'],audio_duration=a['duration'])
     report.write_text(json.dumps(q,indent=2)+'\n')
     if q['status']!='PASS':raise ValueError(q)

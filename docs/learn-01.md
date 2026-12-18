@@ -1,12 +1,12 @@
 # Từ learn-01 tới Nghịch lý ngày sinh
 
-[Xem phim 89 giây](../out/director/fallow.mp4) · [Phòng duyệt](../out/director/index.html) · [Đối chiếu cùng lời đọc](../out/director/compare.mp4) · [15 khung chính](../out/director/storyboard.png) · [Hướng dẫn dựng](../director/README.md)
+[Xem phim 89 giây](../out/episodes/02-ep01-long/fallow.mp4) · [Phòng duyệt](../out/episodes/02-ep01-long/index.html) · [Đối chiếu cùng lời đọc](../out/episodes/02-ep01-long/compare.mp4) · [15 khung chính](../out/episodes/02-ep01-long/storyboard.png) · [Hướng dẫn dựng](../pipelines/director/README.md)
 
 **Điều đáng học nhất là giữ lại thứ người xem đang so sánh.** Trong mẫu, đường chuẩn nằm yên khi cột thay đổi. Trong Fallow, người ở tâm trở về vành tròn. Từ đúng 23 người ấy, người xem thấy 22 đường của một người biến thành 253 đường của cả nhóm. Đây là đoạn nên duyệt đầu tiên, từ 00:29 đến 00:56.
 
 ## Nguồn và phạm vi đối chiếu
 
-Đọc đủ bốn tệp ở `references/learn/learn-01/`. Không thay đổi chúng.
+Đọc đủ bốn tệp ở `local-study/update-01/`. Không thay đổi chúng.
 
 | Tệp | Dùng để làm gì | Điều cần kiểm tra chéo |
 |---|---|---|
@@ -19,7 +19,7 @@ Tôi giải mã toàn bộ MP4, lấy 2.622 mẫu hình ở 5 Hz, xem các dãy 
 
 ## Nhật ký quan sát
 
-Mốc trái dưới đây là vị trí kiểm tra trong video gốc. Mốc phải dẫn tới thủ pháp tương ứng trong phim mới. Có thể mở `out/director/learn.html` với thư mục nguồn còn nguyên, chọn 01–11, bấm **Phát cả hai**. Trang ghép theo mục đích kể chuyện, không ép hai phim dài khác nhau chạy chung tốc độ kể.
+Mốc trái dưới đây là vị trí kiểm tra trong video gốc. Mốc phải dẫn tới thủ pháp tương ứng trong phim mới. Có thể mở `out/episodes/02-ep01-long/learn.html` với thư mục nguồn còn nguyên, chọn 01–11, bấm **Phát cả hai**. Trang ghép theo mục đích kể chuyện, không ép hai phim dài khác nhau chạy chung tốc độ kể.
 
 | Phần | Chi tiết thấy trên hình mẫu | Cách chuyển vào Fallow |
 |---|---|---|
@@ -39,7 +39,7 @@ Mốc trái dưới đây là vị trí kiểm tra trong video gốc. Mốc ph�
 
 ## Đo nhịp hình
 
-[Đo nguồn](../out/director/reference.json) · [Đo bản cũ](../out/director/pilot.json) · [Đo bản mới](../out/director/film.json) · [Mã đo](../director/analyze.py)
+[Đo nguồn](../out/episodes/02-ep01-long/reference.json) · [Đo bản cũ](../out/episodes/02-ep01-long/pilot.json) · [Đo bản mới](../out/episodes/02-ep01-long/film.json) · [Mã đo](../pipelines/director/analyze.py)
 
 Cứ 0,2 giây lấy một ảnh xám 160 × 90 theo thời gian phát. Tính tỷ lệ điểm ảnh đổi ít nhất 26/255 độ sáng so với ảnh trước. Gọi một lần so sánh là ít đổi khi dưới 0,3% điểm ảnh vượt ngưỡng, đổi rộng khi từ 8% trở lên. P90 là mức mà khoảng 90% lượt so sánh không vượt qua. Cửa sổ 13 giây dùng 65 ảnh và 64 hiệu. Chỉ số này cũng phản ứng với cử động diễn viên, diện tích chữ và video lồng bên trong. Không diễn giải nó thành số cú cắt hay tỷ lệ giữ chân.
 

@@ -32,7 +32,7 @@ if (existsSync(master)) {
     }
   } finally {rmSync(temp,{recursive:true,force:true});}
 }
-const html = readFileSync('director/review.html','utf8')
+const html = readFileSync('pipelines/director/review.html','utf8')
   .replace('<!-- logo -->', () => headArt(1,0,0,'mime',0.5))
   .replace('/* story */', () => JSON.stringify(story).replaceAll('<','\\u003c'));
 writeFileSync(out+'/index.html',html);

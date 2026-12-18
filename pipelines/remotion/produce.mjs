@@ -3,7 +3,7 @@ import {pictureKey} from './picture-key.mjs';
 import fs from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import os from 'node:os';
-import {loadEpisode,checkRegistry,fileFor,read,json} from './compiler.mjs';
+import {loadEpisode,sfx,checkRegistry,fileFor,read,json} from './compiler.mjs';
 process.chdir(fileURLToPath(new URL('../..',import.meta.url)));
 const [stage='all',id='01-ep01-short',frameArg]=process.argv.slice(2);
 const run=(bin,args,quiet=false)=>{
@@ -24,7 +24,7 @@ function doctor(){
  for(const n of ['Regular','Bold','Black'])fs.accessSync('public/fonts/Lato-'+n+'.ttf');
  const codecs=run('ffmpeg',['-hide_banner','-encoders'],true);
  for(const c of ['libx264','aac','prores_ks'])if(!codecs.includes(c))throw Error('Thiếu '+c);
- console.log('Browser',browser(),'· 10 SFX · 3 font · CPU H.264 + AAC');
+ console.log('Browser',browser(),'·',Object.keys(sfx).length,'SFX · 3 font · CPU H.264 + AAC');
  run('node_modules/.bin/tsc',['--noEmit']);
 }
 function main(){

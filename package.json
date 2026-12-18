@@ -11,6 +11,7 @@
     "produce": "node pipelines/remotion/produce.mjs",
     "episode:new": "node scripts/episode-new.mjs",
     "doctor": "node pipelines/remotion/produce.mjs doctor",
+    "verify:isolated": "python3 scripts/verify-isolated.py",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-test-isolation=none tests/*.test.mjs",
     "dev": "node pipelines/remotion/produce.mjs studio",

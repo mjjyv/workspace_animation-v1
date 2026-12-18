@@ -1,8 +1,8 @@
 # EP01 · Nhật ký dàn cảnh
 
-[Phim 13 giây](../../out/EP01/episode_final.mp4) · [So sánh cùng thời điểm](../../out/EP01/compare.mp4) · [Mốc lời](word_timestamps.json) · [Kịch bản](episode_script.md)
+[Phim 13 giây](../../out/episodes/01-ep01-short/episode_final.mp4) · [So sánh cùng thời điểm](../../out/episodes/01-ep01-short/compare.mp4) · [Mốc lời](word_timestamps.json) · [Kịch bản](episode_script.md)
 
-![Mười hai tư thế](../../out/EP01/acting.png)
+![Mười hai tư thế](../../out/episodes/01-ep01-short/acting.png)
 
 ## Ý định và điểm chỉnh
 
@@ -21,8 +21,8 @@ Bản cũ tính cờ hiện gậy từ độ vươn tay và cắt đoạn ở 62
 
 - Dùng hai đoạn 0–9,20 s và 19,50–22,85 s của `media-content-v0/public/math-birthday-vo-vi.wav`. Mốc lấy từ `media-content-v0/references/projects/project01-math-birthday/math-birthday-words-vi.json` với các chỉ số [0,34) và [64,75), đoạn hai dịch −10,30 s. Tổng lời 12,55 s, cuối tập chừa 27 frame. Giọng đọc dùng cho bản thử. Cần xác nhận quyền phát hành riêng.
 - Với 23 ngày sinh độc lập và phân phối đều trên 365 ngày, loại ngày nhuận, xác suất có ít nhất một cặp bằng 1 − ∏ᵢ₌₀²² (365 − i)/365 ≈ 0,507297. Hai tờ lịch 17/6 chỉ minh hoạ một cặp. 50,7% là xác suất của cả nhóm, không phải xác suất của hai bạn cụ thể.
-- Dàn cảnh riêng chọn bằng `staging: birthday`. Các tranh tĩnh dự phòng và hai lịch dùng chung hàm vẽ trong [birthdayArt.ts](../../src/birthdayArt.ts). Dàn cảnh dùng cấu trúc 23 người và số 50,7% cố định. Khi chuyển chủ đề, bỏ trường này hoặc viết dàn cảnh khác.
-- [QA phương tiện](../../out/EP01/episode_final.qa.json) kiểm tra âm và hình. [QA gậy](../../out/EP01/baton.qa.json) kiểm tra màu thực sau giải mã ở 960 × 540, lấy 10 mẫu trong thân gậy và quét vùng đầu đỏ. Mỗi frame cần đạt ít nhất 9 mẫu và tìm thấy đầu gậy. Đây là phép phát hiện lỗi hiển thị theo thiết kế hiện tại. Khi đổi màu hoặc đạo cụ, cập nhật bộ dò và xem lại bằng mắt.
+- Dàn cảnh riêng chọn bằng `staging: birthday`. Các tranh tĩnh dự phòng và hai lịch dùng chung hàm vẽ trong [birthdayArt.ts](../../episodes/01-ep01-short/scenes/birthdayArt.ts). Dàn cảnh dùng cấu trúc 23 người và số 50,7% cố định. Khi chuyển chủ đề, bỏ trường này hoặc viết dàn cảnh khác.
+- [QA phương tiện](../../out/episodes/01-ep01-short/episode_final.qa.json) kiểm tra âm và hình. [QA gậy](../../out/episodes/01-ep01-short/baton.qa.json) kiểm tra màu thực sau giải mã ở 960 × 540, lấy 10 mẫu trong thân gậy và quét vùng đầu đỏ. Mỗi frame cần đạt ít nhất 9 mẫu và tìm thấy đầu gậy. Đây là phép phát hiện lỗi hiển thị theo thiết kế hiện tại. Khi đổi màu hoặc đạo cụ, cập nhật bộ dò và xem lại bằng mắt.
 
 ## Đối chiếu sau rà soát
 
@@ -34,4 +34,4 @@ Bản cũ tính cờ hiện gậy từ độ vươn tay và cắt đoạn ở 62
 | 620 | Bảng trống giữa câu hỏi và đáp án. | Cặp ngày sinh đứng bên cạnh dấu hỏi. |
 | 755 | Tay gập trước ngực, trên bảng chỉ còn số. | Gật xong, mắt cười và hai lịch vẫn đi cùng kết luận. |
 
-Ba hướng rà soát được thực hiện độc lập gồm diễn xuất, tính đúng của quy trình và đối chiếu tài liệu. Hai lỗi cần sửa sau rà soát là mắt chạm vệt trắng ở cỡ nhỏ và khoá ProRes bỏ sót chế độ dàn cảnh. Bổ sung [kiểm tra khoá hình](../../scripts/picture-key.mjs) và [đối chứng bộ dò](../../out/EP01/baton.control.json) bằng cách che tạm vùng người dẫn duy nhất ở frame 438 trên luồng giải mã. Không thay đổi MP4 gốc.
+Ba hướng rà soát được thực hiện độc lập gồm diễn xuất, tính đúng của quy trình và đối chiếu tài liệu. Hai lỗi cần sửa sau rà soát là mắt chạm vệt trắng ở cỡ nhỏ và khoá ProRes bỏ sót chế độ dàn cảnh. Bổ sung [kiểm tra khoá hình](../../pipelines/remotion/picture-key.mjs) và [đối chứng bộ dò](../../out/episodes/01-ep01-short/baton.control.json) bằng cách che tạm vùng người dẫn duy nhất ở frame 438 trên luồng giải mã. Không thay đổi MP4 gốc.

@@ -44,15 +44,15 @@ pnpm run motion:build
 Để thử thay đổi, lưu tệp thiết lập từ xưởng hoặc dùng bản mẫu. Xuất sang thư mục mới để giữ nguyên bản đã duyệt.
 
 ```bash
-python3 motion/render.py --scene 5 --settings out/motion/examples/fallow.json --output out/my-cut
-python3 motion/render.py --settings out/motion/examples/fallow.json --output out/my-reel
+python3 pipelines/motion/render.py --scene 5 --settings out/motion/examples/fallow.json --output out/my-cut
+python3 pipelines/motion/render.py --settings out/motion/examples/fallow.json --output out/my-reel
 ```
 
 Lệnh đầu chỉ dựng một cảnh. Lệnh thứ hai dựng đủ 12 cảnh và ghép chương theo thời lượng mới. Xem trong thư mục clips hoặc mở 12-scenes.mp4. Khi tốc độ thay đổi, âm thanh đi cùng nhịp bằng atempo. Nếu đổi mạnh quãng đường, kiểm lại nhịp chân và hiệu ứng. Thay góc, màu hoặc điểm vào có thể làm đạo cụ sát mép.
 
 ## Tổ chức mã
 
-- [Bước đi](../src/locomotion.ts) tính các lần đặt chân trong toạ độ thế giới. [Bộ khớp](../motion/rig.mjs) tính khuỷu hai đoạn, hướng tay, gối, tư thế ngồi, biểu cảm và vị trí cầm nắm. [Giao diện lập trình](../motion/API.md) nêu quy ước. Đầu chung với EP01 nằm ở [head.ts](../src/head.ts).
-- [01–04](../motion/act-a.mjs), [05–08](../motion/act-b.mjs) và [09–12](../motion/act-c.mjs) định nghĩa chuyển động và hình vector của từng cảnh. [Stage](../motion/stage.mjs) dùng cùng hàm vẽ cho video và xưởng. Khi tạo thêm đạo cụ, lấy v.hand hoặc v.back làm mốc và đặt lại v.grip hoặc v.backGrip trên lớp cầm.
-- [Âm thanh](../motion/sound.mjs) sinh nhạc và hiệu ứng theo mốc cục bộ. [Ghép phim](../motion/mix.py) dùng hình độc lập từng cảnh và một bản âm liên tục để tránh khoảng hở do mã hoá AAC từng đoạn. Mục tiêu của phim không lời là −16,5 LUFS. EP01 có lời vẫn dùng −14 LUFS.
+- [Bước đi](../core/fallow/locomotion.ts) tính các lần đặt chân trong toạ độ thế giới. [Bộ khớp](../core/svg-rig/rig.mjs) tính khuỷu hai đoạn, hướng tay, gối, tư thế ngồi, biểu cảm và vị trí cầm nắm. [Giao diện lập trình](../pipelines/motion/API.md) nêu quy ước. Đầu chung với EP01 nằm ở [head.ts](../core/fallow/head.ts).
+- [01–04](../pipelines/motion/act-a.mjs), [05–08](../pipelines/motion/act-b.mjs) và [09–12](../pipelines/motion/act-c.mjs) định nghĩa chuyển động và hình vector của từng cảnh. [Stage](../pipelines/motion/stage.mjs) dùng cùng hàm vẽ cho video và xưởng. Khi tạo thêm đạo cụ, lấy v.hand hoặc v.back làm mốc và đặt lại v.grip hoặc v.backGrip trên lớp cầm.
+- [Âm thanh](../pipelines/motion/sound.mjs) sinh nhạc và hiệu ứng theo mốc cục bộ. [Ghép phim](../pipelines/motion/mix.py) dùng hình độc lập từng cảnh và một bản âm liên tục để tránh khoảng hở do mã hoá AAC từng đoạn. Mục tiêu của phim không lời là −16,5 LUFS. EP01 có lời vẫn dùng −14 LUFS.
 - [QA phim](../out/motion/reel.qa.json), [QA 12 clip](../out/motion/clips.qa.json) và [QA chuyển động](../out/motion/motion.qa.json) dành cho bản chuẩn 72 giây. Phép đo độ dịch chuyển dùng hệ 1200 × 675 trước camera. Các kiểm thử đo khớp, bước và mốc thời gian. Nhịp hài, cảm xúc và độ rõ của từng cử chỉ vẫn cần xem ở tốc độ thật.

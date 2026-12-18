@@ -12,7 +12,7 @@ Ghép phần điều phối với prompt chính khi làm tập mới. Khi sửa 
 >
 > Giao MP4, phụ đề rời, trang xem 15 nhịp và ghi chú, bản so sánh theo cùng lời đọc, cùng 11 cặp mốc để đối chiếu phim mẫu cục bộ. Kiểm tra trên tệp sau mã hoá và lưu số đo. Phân biệt các chỉ số kỹ thuật với hiệu quả giữ chân cần đo bằng người xem thật.
 
-[Quan sát theo mốc](learn-01.md) · [Khung triển khai](../director/README.md) · [Kịch bản theo thời gian](../episodes/EP01-long/story.json)
+[Quan sát theo mốc](learn-01.md) · [Khung triển khai](../pipelines/director/README.md) · [Kịch bản theo thời gian](../episodes/02-ep01-long/story.json)
 
 ## Prompt triển khai 12 phân cảnh động
 
@@ -48,7 +48,7 @@ Ghép phần điều phối với prompt chính khi làm tập mới. Khi sửa 
 >
 > Giao MP4 1080p60 có tiếng, bản trước và sau đặt cạnh nhau, bảng tư thế và kết quả đo. Kiểm tra khung hình tại biên mọi động tác, khoảng cách bàn tay tới đầu gậy, nét gậy và đầu đỏ trên video đã mã hoá. Tách kết quả kỹ thuật khỏi đánh giá tính tự nhiên của diễn xuất.
 
-[Đối chiếu hai bản](../out/EP01/compare.mp4) · [Bảng tư thế](../out/EP01/acting.png) · [Ghi chú về mốc diễn](../episodes/EP01/README.md)
+[Đối chiếu hai bản](../out/episodes/01-ep01-short/compare.mp4) · [Bảng tư thế](../out/episodes/01-ep01-short/acting.png) · [Ghi chú về mốc diễn](../episodes/01-ep01-short/README.md)
 
 ## Prompt chính
 
@@ -65,14 +65,14 @@ Ghép phần điều phối với prompt chính khi làm tập mới. Khi sửa 
 >
 > 1. Nêu câu hỏi trong vài giây đầu. Mỗi nhịp chỉ thay đổi một ý. Dùng chuỗi gợi tò mò → cho xem bằng chứng hoặc mô phỏng → giải đáp → để hình kết đủ lâu. Tách kiến thức đã kiểm chứng, giả định và minh hoạ quy ước.
 > 2. Nhân vật người que là diễn viên câm. Người kể đặt câu hỏi, nhân vật ngừng 0,2–0,4 giây rồi đáp bằng động tác cụ thể. Không khẩu hình. Hướng mắt tới đích trước tay. Khi đứng nghỉ, giữ người ổn định. Chỉ đổi ánh mắt hoặc tư thế khi có lý do. Bỏ lông mày.
-> 3. Tham chiếu [fallow-fix.png](../references/media/fallow-fix.png). Giữ đường tròn hở, mảng đất nứt phía dưới và dải trắng uốn lên phía trên bên phải. Dùng [hình đầu chung](../src/head.ts) cho tất cả cảnh. Mặc định chọn B, đầu mực đậm có hai mắt sáng, thân nét tròn, khăn xanh ngọc và giày cam đất. Không thêm chữ vào đầu. Đặc điểm nhận diện vẫn rõ khi thu nhỏ.
+> 3. Tham chiếu [fallow-fix.png](../references/media/fallow-fix.png). Giữ đường tròn hở, mảng đất nứt phía dưới và dải trắng uốn lên phía trên bên phải. Dùng [hình đầu chung](../core/fallow/head.ts) cho tất cả cảnh. Mặc định chọn B, đầu mực đậm có hai mắt sáng, thân nét tròn, khăn xanh ngọc và giày cam đất. Không thêm chữ vào đầu. Đặc điểm nhận diện vẫn rõ khi thu nhỏ.
 > 4. Tạo khung ngang 1920 × 1080, 60 fps, giấy trắng dịu #F8F9FA, mực #213242, xanh #178379 và cam #E36548. Mảng phẳng, viền tròn chắc, ít chi tiết. Chừa khoảng 30–40% diện tích trống trở lên. Tối đa hai khối lớn, mỗi khung có một điểm nhìn. Không để thân nhân vật đè chữ hoặc số. Giữ riêng 24 px quanh dữ liệu.
 > 5. Chọn cỡ cảnh vì mục đích kể. Toàn cảnh cho quan hệ không gian, trung cảnh cho hành động, cận cảnh cho chi tiết. Khi phóng camera, bù tỉ lệ người dẫn quanh chân. Kiểm tra trước, tại và sau điểm chạm. Khi làm dấu, nét mực theo đầu bút tiếp xúc hoặc điểm sáng của gậy chỉ từ xa. Vật nặng có lấy đà, vật nhẹ có độ nảy ngắn. Giữ chữ rõ dấu khi xem nhỏ.
 > 6. Trước khi viết mã, đưa ra ba phương án khác nhau về bố cục hoặc hành động. Chọn phương án dễ hiểu nhất khi tắt âm, giải thích ngắn và triển khai. Giữ hai phương án còn lại ở dạng khung tham khảo. Nếu đã chỉ định phương án, đi thẳng vào dựng.
 >
 > **Thực hiện**
 >
-> - Đọc bộ tài liệu 02–06 và ba registry trong references. Lấy [EP01](../episodes/EP01/episode_script.md) làm ví dụ có thể chạy. Viết manifest, câu VO và thẻ OBJ, ACT, CAM, SFX. Dùng tên đối tượng và vùng con, tránh đưa toạ độ pixel vào lời kể. Cùng dòng chạy song song, dòng sau nối tiếp. Cụm neo phải duy nhất trong câu.
+> - Đọc bộ tài liệu 02–06 và ba registry trong references. Lấy [EP01](../episodes/01-ep01-short/episode_script.md) làm ví dụ có thể chạy. Viết manifest, câu VO và thẻ OBJ, ACT, CAM, SFX. Dùng tên đối tượng và vùng con, tránh đưa toạ độ pixel vào lời kể. Cùng dòng chạy song song, dòng sau nối tiếp. Cụm neo phải duy nhất trong câu.
 > - Căn hành động theo thời gian thực. Nếu chưa có WAV hoặc mốc từ, dựng storyboard và ghi rõ phần đang dùng thời gian nháp. Không tự tuyên bố đã khớp âm. Đặt hiệu ứng theo điểm tiếp xúc, ưu tiên lời kể, âm giấy và bút vừa đủ nghe. Không nhân đôi âm mặc định. Đưa máy về ban đầu trước khi đổi cảnh.
 > - Kiểm tra đầu vào, chạy typecheck và test, xem từng keyframe khó rồi mới render. Ghi mỗi lỗi kèm frame, nguyên nhân và phần cần giữ. Đo lại MP4 bằng công cụ trong dự án. Chỉ báo đạt khi đo thành công và đã xem hình, ghi riêng những quyết định còn cần người duyệt.
 > - Giao kịch bản, timeline, SVG có thể sửa, bảng khung hình, MP4 có tiếng, báo cáo QA và chỉ dẫn tái dựng. Không tự động đăng xuất bản.

@@ -20,39 +20,42 @@ Tập thử “Nghịch lý ngày sinh” dài 13 giây. Người dẫn chọn h
 
 ## Dựng lại từ thư mục này
 
+**Giữ nguyên bản duyệt.** Chạy `pnpm run verify:isolated` để tạo bản sao riêng dưới `.cache/`, dựng hai tập Remotion, 12 cảnh Motion và phim Director rồi kiểm tra các tệp gốc. Các lệnh dựng đơn lẻ bên dưới ghi vào `out/` của thư mục đang chạy. Chỉ chạy trong bản sao nếu đang thử nghiệm.
+
+Tập [showcase 113 giây](episodes/00-ep00-test/episode_script.md) dùng mã `00-ep00-test`. Tập ngắn dùng `01-ep01-short`. Director dùng `02-ep01-long`.
+
 Môi trường đã thử gồm Linux, Node 22.23.4, pnpm 10.15.0, Python 3.13, FFmpeg và FFprobe 7.1.6, Bash và Brave. Có thể đặt BROWSER_EXECUTABLE tới Chromium hoặc Chrome. Cần bộ mã hoá libx264, prores_ks và AAC. Máy mới cần nguồn tải gói hoặc kho pnpm đã lưu.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm run doctor
 pnpm test
-pnpm produce validate EP01
-pnpm produce all EP01
+pnpm produce validate 01-ep01-short
+pnpm produce all 01-ep01-short
 pnpm run review
 pnpm run test:baton
 ```
 
 | Việc | Lệnh hoặc tệp |
 |---|---|
-| Xem trực tiếp với lời đọc, chưa có bản phối cuối | `pnpm dev EP01` |
-| Xem frame mốc, đánh số từ 0 | `pnpm produce still EP01 166` |
-| Duyệt nhanh có âm ở 960 × 540 | `pnpm produce preview EP01` |
-| Tách khâu xuất ProRes, phối âm và kiểm lại | `pnpm produce render EP01`, `pnpm produce master EP01`, `pnpm produce qa EP01` |
-| Kiểm tra media | `pnpm run probe public/episodes/EP01/vo.wav --fps=60` |
+| Xem trực tiếp với lời đọc, chưa có bản phối cuối | `pnpm dev 01-ep01-short` |
+| Xem frame mốc, đánh số từ 0 | `pnpm produce still 01-ep01-short 166` |
+| Duyệt nhanh có âm ở 960 × 540 | `pnpm produce preview 01-ep01-short` |
+| Tách khâu xuất ProRes, phối âm và kiểm lại | `pnpm produce render 01-ep01-short`, `pnpm produce master 01-ep01-short`, `pnpm produce qa 01-ep01-short` |
+| Kiểm tra media | `pnpm run probe public/episodes/01-ep01-short/vo.wav --fps=60` |
 | Đọc kết quả | [Timeline](out/episodes/01-ep01-short/timeline_sync.json), [QA MP4](out/episodes/01-ep01-short/episode_final.qa.json), [gậy chỉ](out/episodes/01-ep01-short/baton.qa.json) |
 | Sửa bản vẽ mẫu | [Mã xưởng](scripts/gallery.mjs), [giao diện](scripts/gallery.html), sau đó `pnpm run gallery` với gdk-pixbuf-thumbnailer và ImageMagick |
 | Tạo lại tài sản gốc | `pnpm run art` và `pnpm run sfx` ghi lại các SVG và âm thanh sinh sẵn. Sao lưu phần tự chỉnh trước khi chạy. |
 
 ## Chuyển sang tập mới
 
-1. Sao chép hai thư mục EP01 ở [episodes](episodes/) và [public/episodes](public/episodes/) sang cùng mã tập mới. Đổi episode_id, tiêu đề, đường dẫn, thời lượng và bỏ dòng `staging: birthday`. Trường này chỉ chọn dàn cảnh riêng của EP01. Bố cục chung dùng tài sản khai báo trong manifest.
+1. Chạy `pnpm run episode:new <slug>` để tạo tập Remotion. Bản mẫu có mốc thời gian nháp. Thêm WAV thật và thay mốc trước khi dựng. Tùy chọn `--pipeline=director` tạo khung biên tập, bộ dựng Director hiện dành riêng cho `02-ep01-long`.
 2. Thay lời đọc WAV 48 kHz, kịch bản và word_timestamps.json cùng một bản thu. Dùng regions.json cho các vùng con theo tỉ lệ của hình. Cập nhật hoặc bỏ các vùng cũ. Chạy validate với mã mới.
 3. Chọn một mẫu trong [xưởng](gallery/index.html). Đổi đầu, cỡ và màu, tải SVG rồi đưa vào manifest. Xưởng xuất hình tĩnh có nhóm chỉnh sửa. Nếu cần chuyển động từng phần, tách lớp và đặt điểm xoay, tránh gắn cả người dẫn tĩnh lên người dẫn đã có rig.
 4. Duyệt hình ở tốc độ thật và khi tắt tiếng. Kiểm tra QA, nguồn tư liệu, quyền giọng đọc trước khi phát hành. [Quy trình dùng lại](.agents/skills/stick-figure-production/SKILL.md).
 
-Thư mục out/ là sản phẩm sinh ra. Bản đóng gói gọn bỏ tệp ProRes và thư viện cài sẵn. Chạy all để tái tạo trung gian. Lệnh review của EP01 cập nhật bảng tư thế và xuất bản so sánh nếu có avant.mp4. Cần FFmpeg hỗ trợ drawtext để ghi nhãn so sánh. Lệnh test:baton cố ý che hình ở frame 438 trên luồng tạm để xác nhận bộ dò bắt đúng lỗi. Dòng FAIL của phép đo giả lập phải đi kèm kết luận PASS của bài thử. Tập khác dùng `bash scripts/check-baton.sh <id>` nếu cùng thiết kế gậy.
+Thư mục out/ là sản phẩm sinh ra. Bản đóng gói gọn bỏ tệp ProRes và thư viện cài sẵn. Chạy all để tái tạo trung gian. Lệnh review của EP01 cập nhật bảng tư thế và xuất bản so sánh nếu có avant.mp4. Cần FFmpeg hỗ trợ drawtext để ghi nhãn so sánh. Lệnh test:baton cố ý che hình ở frame 438 trên luồng tạm để xác nhận bộ dò bắt đúng lỗi. Dòng FAIL của phép đo giả lập phải đi kèm kết luận PASS của bài thử. Tập khác dùng `bash core/qa/check-baton.sh <id>` nếu cùng thiết kế gậy.
 
 ## Đóng gói
 
-Sau khi hoàn tất review, kiểm tra đối chứng EP01 và dựng 12 cảnh qua `pnpm run motion:build` cùng bản dài qua `pnpm run director:build`, chạy `python3 scripts/pack.py` để tạo out/media-content-v2-kit.zip kèm SHA256SUMS. Bản gọn có tài sản, mã nguồn, bản trước và sau, xưởng và tài liệu. Thư mục references/learn và trang cần MP4 mẫu được giữ riêng trên máy. Chạy `sha256sum -c SHA256SUMS` từ thư mục đã giải nén để kiểm toàn bộ tệp.
-# workspace_animation-v1
+Chạy `pnpm produce qa 00-ep00-test` và `pnpm produce qa 01-ep01-short` để đo MP4 và ghi SHA-256 của từng tập. Sau khi hoàn tất review, kiểm tra đối chứng EP01 và dựng 12 cảnh qua `pnpm run motion:build` cùng bản dài qua `pnpm run director:build`, chạy `python3 scripts/pack.py` để tạo out/releases/media-content-v2-kit.zip kèm SHA256SUMS. Dùng `python3 scripts/pack.py --name media-content-v2-phase1.zip` để giữ bản ZIP mặc định. Bản gọn có tài sản, mã nguồn, bản trước và sau, xưởng và tài liệu. Thư mục local-study và trang cần MP4 mẫu được giữ riêng trên máy. Chạy `sha256sum -c SHA256SUMS` từ thư mục đã giải nén để kiểm toàn bộ tệp.

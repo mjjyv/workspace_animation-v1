@@ -2,8 +2,8 @@
 
 Mỗi file act-a.mjs, act-b.mjs, act-c.mjs xuất `export const scenes={1:desk,2:orbit,...}` với key số nguyên (mỗi file chỉ 4 cảnh mình phụ trách). Mỗi hàm `function desk(t){ ... return background+v.svg+front; }` nhận giây t từ 0 đến 6, trả CHUỖI SVG trong viewBox 1200 × 675. Nền đã tô #f8f9fa, nét tròn, font Lato. Không title, số thứ tự hay text thừa. Giữ margin 38. Không random, không CSS, dùng attribute SVG chuẩn tương thích librsvg. Mỗi hàm thuần, thời gian tuyến tính. Qua 6s cắt sang cảnh khác, tránh đầu và cuối trống.
 
-Import từ './art.mjs' các helper đúng như scripts/gallery.mjs gồm I,T,R,P,W,L,B,G,D,rep,group,path,line,rect,el,dot,txt,dash,ground,star,steam,leaf,cloud,book, thêm mix(a,b,u), smooth(a,b,t) = smoothstep, clamp(x,min=0,max=1), fade(opacity,svg). Tất cả là named exports.
-Import {actor,walk} from './rig.mjs'. Ví dụ
+Import từ '../../core/svg-rig/art.mjs' các helper đúng như scripts/gallery.mjs gồm I,T,R,P,W,L,B,G,D,rep,group,path,line,rect,el,dot,txt,dash,ground,star,steam,leaf,cloud,book, thêm mix(a,b,u), smooth(a,b,t) = smoothstep, clamp(x,min=0,max=1), fade(opacity,svg). Tất cả là named exports.
+Import {actor,walk} from '../../core/svg-rig/rig.mjs'. Ví dụ
 ```js
 const step=walk(t,0.15,2.6,115,395,.8); // trả {x,stride}, x là vị trí thực và stride là dữ liệu nội bộ cho bàn chân. Sử dụng lại cả 2. Đi trái thì x1<x0 và dir:-1.
 const v=actor(t,{...step,y:570,s:.8,dir:1,lean:8,tilt:-5,reach:smooth(2.3,3,t),hand:[493,338],smile:smooth(4,5,t)});

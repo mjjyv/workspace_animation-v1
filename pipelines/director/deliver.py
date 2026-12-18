@@ -32,7 +32,7 @@ select='+'.join(f'eq(n,{i})' for i in posters)
 run(*ff,'-i',movie,'-vf',f"select='{select}',scale=512:288:flags=area,tile=3x5:padding=6:margin=6:color=0xd2dfda",'-frames:v',1,'-threads',1,'-update',1,d/'storyboard.png')
 # Preserve the short version's voice and timing, jumping to the matching answer.
 def answer(file):return next(w['start_s'] for w in read(file) if w['text']=='Đáp')
-short,long=[answer(Path('episodes')/p) for p in ('EP01/word_timestamps.json','EP01-long/words.json')]
+short,long=[answer(Path('episodes')/p) for p in ('01-ep01-short/word_timestamps.json','02-ep01-long/words.json')]
 cut=round(spec['shots'][2]['at']*60)
 jump=round((long-short)*60)
 filters=(f'[0:v]scale=932:524:flags=lanczos[a];[1:v]split[b][c];'

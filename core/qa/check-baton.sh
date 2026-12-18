@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 episode=${1:-01-ep01-short}
 [[ $episode =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
 dir=out/episodes/$episode
